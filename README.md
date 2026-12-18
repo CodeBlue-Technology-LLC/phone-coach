@@ -34,6 +34,7 @@ Browser-based iPhone, Samsung Galaxy and Pixel / Motorola look-alikes for hands-
 ### Pixel / Motorola (`android.html`)
 
 - Stock-Android look-alike covering Google Pixel, Motorola and most other non-Samsung Androids (OnePlus, Nokia, TCL, prepaid)
+- **Android version toggle** (12–15 vs 16: Android 16 pull-down buttons are split, round icon = on/off, words = details; Internet opens a network list)
 - **Brand toggle** (Pixel / Motorola: power-button position, Moto app, chop-chop flashlight tip)
 - **Gestures vs 3-button** navigation (Back is on the *left*, opposite of Samsung)
 - Alphabetical All-apps list, two-stage pull-down with the Settings gear, Google Phone keypad button

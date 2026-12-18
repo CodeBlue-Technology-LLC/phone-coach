@@ -104,6 +104,25 @@ button{font:inherit}
 .tile{height:64px;border-radius:32px;background:var(--surf3);display:flex;align-items:center;gap:12px;padding:0 16px;cursor:pointer;color:var(--txt);font-size:14px}
 .tile.on{background:var(--pri);color:#fff}
 .tile small{display:block;font-size:12px;opacity:.8}
+.tlab{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a16 .tile{border-radius:20px;padding:0 8px;gap:10px;height:68px;transition:border-radius .2s}
+.a16 .tile.on{border-radius:34px;background:var(--pri)}
+.a16 .tile .tic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(0,0,0,.07)}
+.a16 .tile.on .tic{background:rgba(255,255,255,.2)}
+.a16 .tile .tic:active{filter:brightness(.85)}
+.stiles{display:flex;justify-content:space-between;padding:2px 20px 12px}
+.stile{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--surf3);cursor:pointer;color:var(--txt)}
+.stile.on{background:var(--pri);color:#fff}
+.ipanel{position:absolute;left:12px;right:12px;bottom:calc(var(--navh) + 24px);background:var(--surf2);border-radius:28px;padding:22px 0 14px;color:var(--txt);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ipanel h4{margin:0;text-align:center;font-size:24px;font-weight:400}
+.ipanel .isub{text-align:center;color:var(--sub);font-size:14px;margin:4px 0 14px}
+.ipanel .srow{min-height:56px;padding:10px 22px}
+.ipanel .ibtns{display:flex;justify-content:flex-end;gap:8px;padding:10px 18px 0}
+.ipanel .ibtns span{padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:500}
+.ipanel .ibtns .done{background:var(--pri);color:#fff}
+.ipanel .ibtns .out{border:1px solid #777680;color:var(--pri)}
+.ipanel .ilist{max-height:300px;overflow-y:auto}
+.shscrim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:15}
 .bright{margin:4px 16px 12px;height:44px;border-radius:22px;background:var(--surf3);position:relative;overflow:hidden}
 .bright i{position:absolute;left:0;top:0;bottom:0;width:60%;background:var(--pric);border-radius:22px}
 .bright span{position:absolute;left:14px;top:12px}
@@ -341,6 +360,11 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
     <div class="vnote" id="brandNote"></div>
   </div>
   <div class="sec">
+    <div class="sec-h">Android version <span style="text-transform:none;font-weight:400">— Settings → About phone → Android version</span></div>
+    <div class="seg" id="avSeg"><button data-v="15">Android 12 – 15</button><button data-v="16" class="on">Android 16</button></div>
+    <div class="vnote" id="avNote"></div>
+  </div>
+  <div class="sec">
     <div class="sec-h">Navigation style <span style="text-transform:none;font-weight:400">— ask: “what’s at the very bottom of your screen?”</span></div>
     <div class="seg" id="navSeg"><button data-v="gestures" class="on">Swipe gestures</button><button data-v="buttons">3 buttons</button></div>
     <div class="vnote" id="navNote"></div>
@@ -402,7 +426,7 @@ const APPS={
 const BRAND={pixel:{home:[[],['facebook','weather']],row:['playstore','photos','youtube','maps']},
              moto:{home:[[],['facebook','weather']],row:['playstore','photos','moto','youtube']}};
 const DOCK=['phone','messages','chrome','camera'];
-let BR='pixel',NAV='gestures';
+let BR='pixel',NAV='gestures',AV='16';
 const allApps=()=>Object.keys(APPS).filter(id=>!APPS[id].moto||BR==='moto').sort((a,b)=>APPS[a].name.localeCompare(APPS[b].name));
 
 const EMAILS=[
@@ -486,7 +510,7 @@ const G={
 const topV=()=>S.stack[S.stack.length-1]||{name:'root'};
 function render(){
   device.dataset.brand=BR;
-  screenEl.classList.toggle('navb',NAV==='buttons');
+  screenEl.classList.toggle('navb',NAV==='buttons');screenEl.classList.toggle('a16',AV==='16');
   const inApp=S.layer==='app'&&!S.overlay;
   const lightApp=inApp&&APPS[S.app]&&APPS[S.app].light!==false&&!(S.app==='phone'&&topV().name==='calling');
   const light=lightApp||S.overlay==='shade'||S.overlay==='finder'||(S.layer==='drawer'&&!S.overlay);
@@ -526,7 +550,26 @@ function renderLock(){
    <div class="lk-fp">${G.fp('#fff')}</div>
    <div class="lk-bottom"><div>${G.wallet('#fff')}</div><div>${G.cam('#fff')}</div></div>`;
 }
-function shTile(key,icon,label,on,sub){return `<div class="tile ${on?'on':''}" data-act="qtoggle" data-key="${key}" aria-label="${label}">${icon('currentColor')}<div>${label}${sub?`<small>${sub}</small>`:''}</div></div>`;}
+function shTile(key,icon,label,on,sub){
+  const lab=`<div class="tlab">${label}${sub?`<small>${sub}</small>`:''}</div>`;
+  if(AV==='16'){
+    // Android 16: the round icon flips the setting; the words open its details (Internet, Bluetooth)
+    const det=key==='wifiOn'?'inet':'qtoggle';
+    return `<div class="tile ${on?'on':''}" data-act="${det}" data-key="${key}" aria-label="${label}"><span class="tic" data-act="qtoggle" data-key="${key}" aria-label="${label} on/off">${icon('currentColor')}</span>${lab}</div>`;
+  }
+  return `<div class="tile ${on?'on':''}" data-act="${key==='wifiOn'?'inet':'qtoggle'}" data-key="${key}" aria-label="${label}">${icon('currentColor')}${lab}</div>`;
+}
+function inetPanel(){
+  const conn=S.wifi?`<div class="card2" style="margin:0 12px 6px"><div class="srow"><span style="width:32px;display:grid;place-items:center">${G.wifiL('#4f5b92')}</span><div class="stx"><b>${S.wifi}</b><small>Connected</small></div></div></div>`:'';
+  const joining=S.joining?`<div class="srow"><span style="width:32px;display:grid;place-items:center">${G.wifiL('#4f5b92')}</span><div class="stx"><b>${S.sheetDone}</b><small><span class="spin"></span> Connecting…</small></div></div>`:'';
+  const list=NETS.filter(n=>n.n!==S.wifi&&!(S.joining&&n.n===S.sheetDone)).map(n=>`<div class="srow" data-act="net" data-net="${n.n}"><span style="width:32px;display:grid;place-items:center">${G.wifiL('#46464f')}</span><div class="stx"><b>${n.n}</b></div>${n.lock?G.lock('#777'):''}</div>`).join('');
+  return `<div class="shscrim" data-act="inetClose"></div><div class="ipanel" style="z-index:16">
+    <h4>Internet</h4><div class="isub">${S.wifiOn?(S.wifi?'Connected':'Wi‑Fi on · Tap a network to connect'):'Wi‑Fi off'}</div>
+    <div class="srow"><span style="width:32px;display:grid;place-items:center">${G.bars('#46464f')}</span><div class="stx"><b>T-Mobile</b><small>Mobile data</small></div></div>
+    <div class="srow" data-act="toggle" data-key="wifiOn"><div class="stx"><b>Wi‑Fi</b></div><span class="tg ${S.wifiOn?'on':''}"></span></div>
+    ${S.wifiOn?`<div class="ilist">${conn}${joining}${list}</div><div class="srow" style="min-height:44px"><div class="stx"><b style="color:var(--pri);font-size:15px">See all</b></div></div>`:''}
+    <div class="ibtns"><span class="out">Settings</span><span class="done" data-act="inetClose">Done</span></div></div>${S.sheet?sheetHTML():''}`;
+}
 function renderShade(){
   if(S.overlay!=='shade')return;
   const T=[['wifiOn',G.wifi,'Internet',S.wifiOn,S.wifiOn?(S.wifi||'On'):'Off'],['bt',G.bt,'Bluetooth',S.bt,S.bt?'On':'Off'],['dnd',G.dnd,'Do Not Disturb',S.dnd],['flash',G.flash,'Flashlight',S.flash],
@@ -534,12 +577,13 @@ function renderShade(){
   const notifs=S.notifs.length?`<div class="nlist">${S.notifs.map(notifHTML).join('')}</div><div class="nbtns"><span>Manage</span><span data-act="clear">Clear all</span></div>`:'<div class="nempty">No notifications</div>';
   if(!S.shadeFull){
     $('#shade').innerHTML=`<div class="shtop" style="padding-bottom:6px"><span style="font-size:15px">${dateShort()}</span></div>
-     <div class="tiles">${T.slice(0,4).map(t=>shTile(...t)).join('')}</div><div class="handle"></div>${notifs}`;
+     <div class="tiles">${T.slice(0,4).map(t=>shTile(...t)).join('')}</div><div class="handle"></div>${notifs}${S.inet?inetPanel():''}`;
   }else{
     $('#shade').innerHTML=`<div class="shtop"><b class="tnow">${clock()}</b><span style="font-size:15px">${dateShort()}</span></div>
      <div class="bright"><i></i><span>${G.sun('#333')}</span></div>
-     <div class="tiles">${T.map(t=>shTile(...t)).join('')}</div>
-     <div class="shbot"><span style="font-size:13px">● ○</span><div class="ic"><span>${G.pencil('currentColor')}</span><span>${G.power('currentColor')}</span><span class="sgear" data-act="open" data-app="settings" aria-label="Settings">${G.gear('currentColor')}</span></div></div><div class="handle"></div>`;
+     ${AV==='16'?`<div class="tiles">${T.slice(0,4).map(t=>shTile(...t)).join('')}</div><div class="stiles">${T.slice(4).map(t=>`<span class="stile ${t[3]?'on':''}" data-act="qtoggle" data-key="${t[0]}" aria-label="${t[2]}">${t[1]('currentColor')}</span>`).join('')}</div>`
+       :`<div class="tiles">${T.map(t=>shTile(...t)).join('')}</div>`}
+     <div class="shbot"><span style="font-size:13px">● ○</span><div class="ic"><span>${G.pencil('currentColor')}</span><span>${G.power('currentColor')}</span><span class="sgear" data-act="open" data-app="settings" aria-label="Settings">${G.gear('currentColor')}</span></div></div><div class="handle"></div>${S.inet?inetPanel():''}`;
   }
 }
 function renderRecents(){
@@ -608,7 +652,7 @@ const VIEWS={
      <div class="card2"><div class="srow"><span style="width:40px;display:grid;place-items:center">${G.bars('#46464f')}</span><div class="stx"><b>T-Mobile</b><small>Connected / 5G</small></div></div></div>
      <div class="srow" data-act="toggle" data-key="wifiOn"><div class="stx"><b>Wi‑Fi</b></div><span class="tg ${S.wifiOn?'on':''}"></span></div>
      ${S.wifiOn?cur+joining+list+`<div class="srow"><span style="width:40px;text-align:center;font-size:24px">+</span><div class="stx"><b>Add network</b></div></div>`:'<div style="padding:10px 24px;color:#777">Turn on Wi‑Fi to see available networks.</div>'}
-     <div style="height:30px"></div></div>${S.sheet?sheetHTML():''}`;
+     <div style="height:30px"></div></div>${S.sheet&&!S.inet?sheetHTML():''}`;
   },
   display(){
     return `<div class="scroll st">${bar()}<div class="st-big">Display</div>
@@ -706,7 +750,7 @@ function renderApp(){
 
 /* ---------- actions ---------- */
 function openApp(id,stack){
-  S.overlay=null;S.layer='app';S.app=id;S.stack=stack||[{name:'root'}];
+  S.overlay=null;S.inet=false;S.sheet=null;S.layer='app';S.app=id;S.stack=stack||[{name:'root'}];
   S.recents=S.recents.filter(a=>a!==id).concat(id);
   $('#findInput').blur();render();emit('open:'+id);
 }
@@ -719,9 +763,11 @@ function goHome(){
 function unlock(){S.layer='home';S.overlay=null;render();emit('unlock');}
 function openShade(){S.overlay='shade';S.shadeFull=false;render();emit('shade:open');}
 function expandShade(){if(S.overlay!=='shade'){openShade();}S.shadeFull=true;render();emit('shade:full');}
-function closeOverlay(){const o=S.overlay;if(!o)return;S.overlay=null;$('#findInput').blur();render();emit(o+':close');}
+function closeOverlay(){const o=S.overlay;if(!o)return;S.overlay=null;S.inet=false;S.sheet=null;$('#findInput').blur();render();emit(o+':close');}
 function back(){
   if(S.off||S.layer==='lock'&&!S.overlay)return;
+  if(S.inet&&S.sheet){S.sheet=null;render();emit('back');return;}
+  if(S.inet){S.inet=false;render();emit('back');emit('inet:close');return;}
   if(S.overlay==='finder'){S.overlay=null;render();emit('back');return;}
   if(S.overlay){closeOverlay();emit('back');return;}
   if(S.layer==='app'&&S.sheet){S.sheet=null;render();emit('back');return;}
@@ -749,6 +795,8 @@ function act(el){
    case 'finder':S.overlay='finder';$('#findInput').value='';renderFindResults();render();emit('finder:open');setTimeout(()=>$('#findInput').focus(),250);break;
    case 'view':S.stack.push({name:d.view,arg:d.arg});render();emit('nav:'+d.view);break;
    case 'toggle':S[d.key]=!S[d.key];render();break;
+   case 'inet':S.inet=true;S.sheet=null;render();emit('inet:open');break;
+   case 'inetClose':S.inet=false;S.sheet=null;render();emit('inet:close');break;
    case 'qtoggle':S[d.key]=!S[d.key];render();if(d.key==='flash')emit(S.flash?'flash:on':'flash:off');break;
    case 'net':{const net=NETS.find(n=>n.n===d.net);
      if(!net.lock){S.wifi=net.n;render();emit('wifi:joined');}
@@ -809,6 +857,7 @@ window.addEventListener('pointerup',e=>{
   if(adx<12&&ady<12)return;
   suppressUntil=Date.now()+350;
   if(S.off)return;
+  if(S.inet)return;   // swipes do nothing while the Internet box is up
   if(NAV==='gestures'){
     if(sy>H-30&&dy<-40&&ady>adx){if(S.layer==='lock')return unlock();return goHome();}
     if((sx<22&&dx>50||sx>W-22&&dx<-50)&&adx>ady&&!(S.layer==='lock'&&!S.overlay)){back();return;}
@@ -878,13 +927,13 @@ const SCENARIOS=[
  {id:'notif',title:'Open a notification',tip:'Swiping down anywhere on the Home screen also opens notifications.',
   setup(s){},
   steps:()=>[PULL,{do:'Tap the Gmail notification',say:'Tap the one that says <b>Gmail · Amazon.com</b>.',hint:{tap:'#shade [data-app=gmail]'},done:'open:gmail'}]},
- {id:'wifi',title:'Connect to Wi-Fi',tip:'Router sticker has the name and password. Passwords are case-sensitive — the “Show password” box helps them check.',
+ {id:'wifi',title:'Connect to Wi-Fi',tip:()=>(AV==='16'?'Android 16: the <b>round icon</b> on the Internet button only turns Wi‑Fi on/off. Tapping the <b>words</b> opens the list of networks. ':'Android 12–15: tapping Internet opens a box with the networks (it does not turn Wi‑Fi off). ')+'Also in Settings → Network &amp; internet → Internet. Router sticker has the name and password.',
   setup(s){},
-  steps:()=>[PULL,PULL2,GEAR,
-   {do:'Tap Network & internet',say:'Tap <b>Network &amp; internet</b> — it’s first in the list.',hint:{tap:'#app [data-view=network]'},done:'nav:network'},
-   {do:'Tap Internet',say:'Tap <b>Internet</b>.',hint:{tap:'#app [data-view=internet]'},done:'nav:internet'},
-   {do:'Tap your network',say:'Tap your network name — in this practice it’s <b>NETGEAR42</b>.',hint:{tap:'#app [data-net="NETGEAR42"]'},done:'sheet'},
-   {do:'Type password, tap Connect',say:'Type the password, then tap <b>Connect</b> at the bottom right of the box.',hint:{tap:'#sheetJoin'},done:'wifi:joined'}]},
+  steps:()=>[PULL,
+   AV==='16'?{do:'Tap the word “Internet”',say:'Top left there’s a button that says <b>Internet</b>. Tap the <b>word “Internet”</b> — <b>not</b> the round symbol at its left edge.',hint:{tap:'#shade [data-key=wifiOn] .tlab'},done:'inet:open'}
+            :{do:'Tap Internet',say:'Top left there’s a button that says <b>Internet</b>. Tap it — a box with your Wi‑Fi networks pops up.',hint:{tap:'#shade [data-key=wifiOn]'},done:'inet:open'},
+   {do:'Tap your network',say:'Tap your network name — in this practice it’s <b>NETGEAR42</b>.',hint:{tap:'#shade [data-net="NETGEAR42"]'},done:'sheet'},
+   {do:'Type password, tap Connect',say:'Type the password, then tap <b>Connect</b>.',hint:{tap:'#sheetJoin'},done:'wifi:joined'}]},
  {id:'text',title:'Make the text bigger',tip:'Display size (on the same screen) makes <i>everything</i> bigger, including icons — good for low vision.',
   setup(s){},
   steps:()=>[PULL,PULL2,GEAR,
@@ -922,16 +971,19 @@ function renderGuide(){
 }
 $('#lessons').addEventListener('click',e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.id);});
 $('#resetBtn').onclick=()=>{if(SC)startLesson(SC.id);else{S=freshState();render();}};
+const AVNOTES={'16':'Android 16 (2025+, e.g. Pixel 6 and newer after updates): pull-down buttons have a <b>round icon</b> (on/off) and <b>words</b> (opens details). Extra buttons are small circles.',
+ '15':'Android 12–15: rounded-rectangle buttons. Tapping <b>Internet</b> opens a network list instead of turning Wi‑Fi off.'};
 const BRNOTES={pixel:'Google Pixel: power button is the <b>top</b> one on the right. Round app icons, Google apps built in.',
  moto:'Motorola: power button is the <b>lower</b> one on the right (often the fingerprint reader too). Extra “Moto” app for gestures like chop-chop flashlight.'};
 const NAVNOTES={gestures:'Thin line at the bottom, no buttons (default on newer phones). Swipe up = Home; swipe in from a side edge = Back.',
  buttons:'Three buttons: <b>◀</b> Back (left) · <b>●</b> Home · <b>■</b> recent apps. Back is on the <b>left</b> — opposite of Samsung.'};
 function renderCheat(){
   const nav=B()?'<li><b>Home:</b> middle circle ●</li><li><b>Back:</b> left triangle ◀</li><li><b>Recent apps:</b> right square ■</li>':'<li><b>Home:</b> swipe up from the bottom line</li><li><b>Back:</b> swipe in from the left or right edge</li>';
-  $('#cheat').innerHTML=nav+'<li><b>Notifications + Wi-Fi/flashlight:</b> swipe down from the top</li><li><b>All buttons + Settings gear:</b> swipe down a second time</li><li><b>All apps (A–Z):</b> swipe up on the Home screen</li><li><b>Wake / lock:</b> '+(BR==='moto'?'lower':'upper')+' button on the right edge</li>';
+  $('#cheat').innerHTML=nav+'<li><b>Notifications + Wi-Fi/flashlight:</b> swipe down from the top</li>'+(AV==='16'?'<li><b>Wi‑Fi list:</b> tap the <i>word</i> Internet (the round icon is just on/off)</li>':'<li><b>Wi‑Fi list:</b> tap Internet</li>')+'<li><b>All buttons + Settings gear:</b> swipe down a second time</li><li><b>All apps (A–Z):</b> swipe up on the Home screen</li><li><b>Wake / lock:</b> '+(BR==='moto'?'lower':'upper')+' button on the right edge</li>';
 }
 function setSeg(id,v){[...$(id).children].forEach(x=>x.classList.toggle('on',x.dataset.v===v));}
 $('#brandSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BR=b.dataset.v;setSeg('#brandSeg',BR);$('#brandNote').innerHTML=BRNOTES[BR];renderCheat();if(SC)startLesson(SC.id);else render();});
+$('#avSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AV=b.dataset.v;setSeg('#avSeg',AV);$('#avNote').innerHTML=AVNOTES[AV];renderCheat();if(SC)startLesson(SC.id);else render();});
 $('#navSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NAV=b.dataset.v;setSeg('#navSeg',NAV);$('#navNote').innerHTML=NAVNOTES[NAV];renderCheat();if(SC)startLesson(SC.id);else render();});
 
 /* ---------- hints ---------- */
@@ -969,7 +1021,7 @@ function hintLoop(){
 function fit(){const s=Math.min(1,(stage.clientHeight-30)/870,(stage.clientWidth-30)/420);$('#scaler').style.transform=`scale(${s})`;}
 addEventListener('resize',fit);
 setInterval(()=>{document.querySelectorAll('.tnow').forEach(n=>n.textContent=clock());document.querySelectorAll('.tstack').forEach(n=>n.innerHTML=clock().replace(':','<br>'));const t=$('#sbLeft span');if(t)t.textContent=clock();},5000);
-S=freshState();$('#brandNote').innerHTML=BRNOTES[BR];$('#navNote').innerHTML=NAVNOTES[NAV];renderCheat();
+S=freshState();$('#brandNote').innerHTML=BRNOTES[BR];$('#avNote').innerHTML=AVNOTES[AV];$('#navNote').innerHTML=NAVNOTES[NAV];renderCheat();
 render();renderLessons();renderGuide();fit();hintLoop();
 const KB=PhoneKeyboard.init({screen:screenEl,theme:'gboard',bottom:()=>NAV==='buttons'?48:0});
 </script>
