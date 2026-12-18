@@ -127,7 +127,8 @@ button{font:inherit}
 .spsug{display:flex;justify-content:space-between;padding:0 8px}
 
 /* ---------- apps (shared) ---------- */
-#app{--ts:1;--bw:400}
+#app{--ts:1;--bw:400;--topbg:transparent}
+#app::before{content:"";position:absolute;top:0;left:0;right:0;height:47px;background:var(--topbg);z-index:10;pointer-events:none}
 .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;font-size:calc(16px * var(--ts));font-weight:var(--bw);scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .nav{position:sticky;top:0;z-index:5;height:94px;padding:50px 8px 0;display:flex;align-items:center;background:rgba(242,242,247,.92);backdrop-filter:blur(20px)}
@@ -703,6 +704,8 @@ function renderApp(){
   el.dataset.key=key;
   el.style.setProperty('--ts',TS_LEVELS[S.tsI]);
   el.style.setProperty('--bw',S.bold?600:400);
+  const TOPBG={settings:'rgba(242,242,247,.96)',gmail:'#fff',messages:'#fff',photos:'#fff',safari:'#fff',phone:'#fff'};
+  el.style.setProperty('--topbg',(S.app==='phone'&&topV().name==='calling')?'transparent':(TOPBG[S.app]||'transparent'));
   const n=el.querySelector('.scroll');if(n)n.scrollTop=st;
 }
 
@@ -775,10 +778,27 @@ function local(e){const r=screenEl.getBoundingClientRect();const s=r.width/390;r
 screenEl.addEventListener('pointerdown',e=>{
   if(e.target.closest('input'))return start=null;
   start={...local(e),t:Date.now()};
+  // drag-to-scroll inside apps (like a finger on a real phone)
+  const sc=e.target.closest('#app .scroll');
+  if(sc&&S.layer==='app'&&!S.overlay&&start.y>55&&start.y<790){start.sc=sc;start.top0=sc.scrollTop;start.lastY=start.y;start.lastT=performance.now();start.v=0;}
   const p=start,dot=document.createElement('div');dot.className='touchdot';dot.style.left=p.x+'px';dot.style.top=p.y+'px';screenEl.appendChild(dot);setTimeout(()=>dot.remove(),650);
 });
+window.addEventListener('pointermove',e=>{
+  if(!start||!start.sc)return;
+  const p=local(e),dy=p.y-start.y,dx=p.x-start.x;
+  if(!start.scrolling){if(Math.abs(dy)>6&&Math.abs(dy)>Math.abs(dx))start.scrolling=true;else return;}
+  start.sc.scrollTop=start.top0-dy;
+  const now=performance.now(),dt=now-start.lastT;
+  if(dt>0){start.v=0.8*((p.y-start.lastY)/dt)+0.2*start.v;}
+  start.lastY=p.y;start.lastT=now;
+});
+function coast(sc,v){ // momentum after a flick, px per ms
+  let last=performance.now();
+  (function f(now){const dt=now-last;last=now;if(Math.abs(v)<0.02)return;sc.scrollTop-=v*dt;v*=Math.pow(0.995,dt);requestAnimationFrame(f);})(last);
+}
 window.addEventListener('pointerup',e=>{
   if(!start)return;
+  if(start.scrolling){const sc=start.sc,v=start.v,fresh=performance.now()-start.lastT<80;start=null;suppressUntil=Date.now()+350;if(fresh)coast(sc,v);return;}
   const p=local(e),dx=p.x-start.x,dy=p.y-start.y,sx=start.x,sy=start.y;start=null;
   const adx=Math.abs(dx),ady=Math.abs(dy);
   if(adx<12&&ady<12)return;
@@ -931,8 +951,15 @@ function hintLoop(){
     const el=document.querySelector(st.hint.tap);
     if(el&&visible(el)){const r=el.getBoundingClientRect(),p=8;
       Object.assign(ring.style,{display:'block',left:(r.left-sr.left-p)+'px',top:(r.top-sr.top-p)+'px',width:(r.width+2*p)+'px',height:(r.height+2*p)+'px'});}
-  }else if(st.hint.swipe){
-    const [x1,y1,x2,y2]=SWIPES[st.hint.swipe],r=screenEl.getBoundingClientRect();
+    else if(el&&el.closest('#app .scroll')&&S.layer==='app'&&!S.overlay){
+      // target is scrolled out of view: show a "slide the list" finger toward it
+      const r=el.getBoundingClientRect(),scr=screenEl.getBoundingClientRect();
+      drawSwipe(r.top>scr.top+scr.height/2?[.5,.75,.5,.45]:[.5,.4,.5,.7],sr);
+    }
+  }else if(st.hint.swipe){drawSwipe(SWIPES[st.hint.swipe],sr);}
+}
+function drawSwipe(c,sr){
+  {const [x1,y1,x2,y2]=c,r=screenEl.getBoundingClientRect();
     const t=(performance.now()%1900)/1900;
     let k,op=1;
     if(t<.15){k=0;op=t/.15;}else if(t<.7){const u=(t-.15)/.55;k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;}else{k=1;op=Math.max(0,1-(t-.7)/.2);}
