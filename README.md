@@ -39,7 +39,7 @@ Browser-based iPhone, Samsung Galaxy and Pixel / Motorola look-alikes for hands-
 - Alphabetical All-apps list, two-stage pull-down with the Settings gear, Google Phone keypad button
 - Same 10 lessons as Samsung, adapted to stock Android paths
 
-Every page has an **iPhone | Samsung | Pixel / Moto** switcher and a "Not sure which phone they have?" helper.
+Every page has an on-screen keyboard (iOS, Samsung or Gboard style) that pops up when a text box is tapped, and an **iPhone | Samsung | Pixel / Moto** switcher and a "Not sure which phone they have?" helper.
 
 ## Hosting
 

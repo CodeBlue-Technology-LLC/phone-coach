@@ -155,7 +155,7 @@ button{font:inherit}
 .vline{width:1px;height:32px;background:#c8c6d0}
 .sh{font-size:.85em;color:var(--pri);padding:16px 24px 6px;font-weight:500}
 .card2{margin:0 16px 12px;border-radius:24px;background:var(--surf2);overflow:hidden}
-.dlgbg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.dlgbg{position:absolute;inset:0;bottom:var(--kbh,0px);transition:bottom .28s;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
 .dlg{width:320px;background:var(--surf2);border-radius:28px;padding:24px}
 .dlg h4{margin:0 0 16px;font-size:1.4em;font-weight:400}
 .pw{border:1px solid #777680;border-radius:6px;padding:14px 12px}
@@ -367,6 +367,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
   <div class="foot">Internal training aid. A look-alike of stock Android — not affiliated with Google or Motorola. Layouts are approximate and vary by model, Android version and carrier.</div>
 </aside>
 
+<script src="keyboard.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const screenEl=$('#screen'),device=$('#device'),stage=$('#stage');
@@ -970,6 +971,7 @@ addEventListener('resize',fit);
 setInterval(()=>{document.querySelectorAll('.tnow').forEach(n=>n.textContent=clock());document.querySelectorAll('.tstack').forEach(n=>n.innerHTML=clock().replace(':','<br>'));const t=$('#sbLeft span');if(t)t.textContent=clock();},5000);
 S=freshState();$('#brandNote').innerHTML=BRNOTES[BR];$('#navNote').innerHTML=NAVNOTES[NAV];renderCheat();
 render();renderLessons();renderGuide();fit();hintLoop();
+const KB=PhoneKeyboard.init({screen:screenEl,theme:'gboard',bottom:()=>NAV==='buttons'?48:0});
 </script>
 </body>
 </html>

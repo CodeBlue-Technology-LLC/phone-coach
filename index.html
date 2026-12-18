@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phone Coach — iPhone 13</title>
+<title>Phone Coach</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -379,6 +379,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
   <div class="foot">Internal training aid. A look-alike, not the real iOS — not affiliated with Apple or Google. Layouts are approximate.</div>
 </aside>
 
+<script src="keyboard.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const screenEl=$('#screen'), device=$('#device'), stage=$('#stage');
@@ -986,6 +987,7 @@ addEventListener('resize',fit);
 setInterval(()=>document.querySelectorAll('.tnow').forEach(n=>n.textContent=clock()),5000);
 S=freshState();$('#vnote').innerHTML=VNOTES[IOS];
 render();renderLessons();renderGuide();fit();hintLoop();
+const KB=PhoneKeyboard.init({screen:screenEl,theme:'ios',bottom:()=>0,returnLabel:i=>i&&i.id==='pwInput'?'join':'search'});
 </script>
 </body>
 </html>

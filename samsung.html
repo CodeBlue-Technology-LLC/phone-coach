@@ -165,6 +165,7 @@ button{font:inherit}
 .frow:active{background:#e8e8ec}
 .fh{font-size:13px;color:#666;padding:10px 20px}
 
+#findRes{padding-bottom:var(--kbh,0px)}
 /* apps shared */
 #app{--ts:1;--bw:400}
 .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;font-size:calc(16px * var(--ts));font-weight:var(--bw);scrollbar-width:none}
@@ -198,7 +199,7 @@ button{font:inherit}
 .wrow{display:flex;align-items:center;gap:16px;padding:14px 20px;cursor:pointer}
 .wrow+.wrow{border-top:1px solid #f0f0f3}
 .wrow:active{background:#eceef2}
-.dlgbg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.dlgbg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;padding-bottom:var(--kbh,0px);transition:padding .28s}
 .dlg{margin:0 10px 14px;width:100%;background:#fff;border-radius:30px;padding:22px 22px 16px}
 .dlg h4{margin:0 0 16px;font-size:1.15em;font-weight:600}
 .pw{display:flex;align-items:center;border-bottom:2px solid #3e7cf0;padding:6px 0;gap:8px}
@@ -405,6 +406,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
   <div class="foot">Internal training aid. A look-alike, not the real One UI — not affiliated with Samsung or Google. Layouts are approximate and vary by model and carrier.</div>
 </aside>
 
+<script src="keyboard.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const screenEl=$('#screen'),device=$('#device'),stage=$('#stage');
@@ -1042,6 +1044,7 @@ addEventListener('resize',fit);
 setInterval(()=>{document.querySelectorAll('.tnow').forEach(n=>n.textContent=clock());const t=$('#sbLeft span');if(t)t.textContent=clock();},5000);
 S=freshState();$('#uiNote').innerHTML=UINOTES[UI];$('#navNote').innerHTML=NAVNOTES[NAV];renderCheat();
 render();renderLessons();renderGuide();fit();hintLoop();
+const KB=PhoneKeyboard.init({screen:screenEl,theme:'samsung',bottom:()=>NAV==='buttons'?48:0,returnLabel:i=>i&&i.id==='pwInput'?'Done':'Go'});
 </script>
 </body>
 </html>
