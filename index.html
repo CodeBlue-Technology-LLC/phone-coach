@@ -28,6 +28,9 @@ button{font:inherit}
 .statusbar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;
   padding:6px 26px 0 46px;color:var(--sb);font-weight:600;font-size:16px;z-index:55;pointer-events:none;transition:color .25s}
 .sb-right{display:flex;gap:5px;align-items:center}
+.sbL{display:flex;align-items:center;gap:5px}
+#sbLeft{display:none}
+#sbFocus svg{display:block}
 .sb-right svg{display:block}
 .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--sb);z-index:58;pointer-events:none;transition:background .25s}
 .screen.off .statusbar,.screen.off .homebar{opacity:0}
@@ -69,7 +72,7 @@ button{font:inherit}
 .page{width:390px;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:94px;align-content:start}
 .app{display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
 .app .iw{position:relative}
-.app .lbl{color:#fff;font-size:12px;margin-top:5px;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap}
+.app .lbl{color:#fff;font-size:calc(12px * var(--hl,1));margin-top:5px;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
 .badge{position:absolute;top:-7px;right:-8px;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:#ff3b30;color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;z-index:2}
 .searchpill{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);height:30px;padding:0 13px;border-radius:15px;display:flex;align-items:center;gap:5px;
   color:#fff;font-size:13px;font-weight:600;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
@@ -267,6 +270,108 @@ button{font:inherit}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,159,10,0)}}
 #hintFinger{position:absolute;display:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,159,10,.65);border:3px solid #fff;pointer-events:none;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 
+/* ---------- models ---------- */
+.island{display:none;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:60;pointer-events:none}
+.device[data-model=island] .island{display:block}
+.device[data-model=island] .notch{display:none}
+.device[data-model=island] .statusbar{height:54px;padding:8px 32px 0 52px}
+.speaker,.fcam,#homeBtn{display:none}
+.device[data-model=home]{height:877px;border-radius:58px;padding:92px 12px}
+.device[data-model=home] .screen{height:693px;border-radius:0}
+.device[data-model=home] #app{border-radius:0}
+.device[data-model=home] .notch,.device[data-model=home] .homebar{display:none}
+.device[data-model=home] .hw.side{top:160px}
+.device[data-model=home] .speaker{display:block;position:absolute;top:44px;left:50%;transform:translateX(-50%);width:62px;height:6px;border-radius:3px;background:#2a2b2e}
+.device[data-model=home] .fcam{display:block;position:absolute;top:40px;left:calc(50% - 62px);width:12px;height:12px;border-radius:50%;background:#1a1b22;box-shadow:inset 0 0 0 3px #26272c}
+.device[data-model=home] #homeBtn{display:block;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#0d0d0f;box-shadow:inset 0 0 0 3px #3a3b40;cursor:pointer}
+.device[data-model=home] #homeBtn:hover{box-shadow:inset 0 0 0 3px #5a5c62}
+.device[data-model=home] #homeBtn:active{background:#1d1d20}
+.device[data-model=home] .statusbar{height:20px;padding:0 7px;font-size:12px;display:grid;grid-template-columns:1fr auto 1fr}
+.device[data-model=home] .sbL{display:contents}
+.device[data-model=home] #sbLeft{display:flex;gap:4px;align-items:center}
+.device[data-model=home] #sbFocus{display:none}
+.device[data-model=home] .sb-right{justify-self:end}
+.device[data-model=home] #pages{top:30px;height:520px}
+.device[data-model=home] .searchpill{bottom:110px}
+.device[data-model=home] .dock{left:0;right:0;bottom:0;height:92px;border-radius:0}
+.device[data-model=home] .lk-date{top:34px}
+.device[data-model=home] .lk-time{top:50px;font-size:80px}
+.device[data-model=home][data-ios="26"] .lk-time{top:40px;font-size:100px}
+.device[data-model=home] .notifs{bottom:104px}
+.device[data-model=home] #nc .notifs{top:190px}
+.device[data-model=home] .lk-bottom{bottom:36px}
+.device[data-model=home] .lk-hint{bottom:12px}
+.device[data-model=home] .ccgrid{top:50px}
+.device[data-model=home] #app::before{height:20px}
+.device[data-model=home] .nav{height:66px;padding-top:22px}
+.device[data-model=home] .gm,.device[data-model=home] .msgs,.device[data-model=home] .photos{padding-top:24px}
+.device[data-model=home] .safari{padding-top:30px}
+.device[data-model=home] .gm-bottom,.device[data-model=home] .ptabs{height:62px}
+.device[data-model=home] .gm-compose{bottom:76px}
+.device[data-model=home] .phone{padding-top:30px}
+.device[data-model=home] .keys{gap:9px 26px;margin-top:10px}
+.device[data-model=home] .compose-bar{padding-bottom:10px}
+.device[data-model=home] .sfbar{padding-bottom:12px}
+.device[data-model=home] .vf{top:30px;height:470px}
+.device[data-model=home] .shutter{bottom:36px}
+.device[data-model=home] .cammode{bottom:124px}
+.device[data-model=home] .endbtn{bottom:60px}
+.device[data-model=home] .sheet{top:24px}
+.nmore{align-self:center;font-size:12px;color:#fff;background:rgba(255,255,255,.25);border-radius:12px;padding:4px 12px;backdrop-filter:blur(10px)}
+
+/* ---------- wallpapers ---------- */
+.device[data-wall=ocean] .wall{background:radial-gradient(circle at 22% 18%,rgba(130,225,255,.9) 0,transparent 45%),radial-gradient(circle at 80% 80%,rgba(25,80,190,.9) 0,transparent 50%),linear-gradient(170deg,#0b3d66,#1572a8 50%,#47c1d6)}
+.device[data-wall=meadow] .wall{background:radial-gradient(circle at 70% 22%,rgba(255,236,160,.95) 0,transparent 22%),radial-gradient(ellipse at 30% 95%,#3f7d3a 0,transparent 55%),linear-gradient(180deg,#f7b267 0,#f4845f 40%,#7fb069 62%,#3d6b35)}
+.device[data-wall=graphite] .wall{background:radial-gradient(circle at 30% 20%,#55555e 0,transparent 50%),radial-gradient(circle at 80% 85%,#2c2c34 0,transparent 50%),linear-gradient(160deg,#1c1c1e,#3a3a40)}
+
+/* ---------- dark mode ---------- */
+.screen.dark #app{background:#000}
+.screen.dark .set{background:#000;color:#fff}
+.screen.dark .group{background:#1c1c1e}
+.screen.dark .lbl2,.screen.dark .lt,.screen.dark .nav-title{color:#fff}
+.screen.dark .row+.row .rb{border-top-color:#38383a}
+.screen.dark .row:active{background:#2c2c2e}
+.screen.dark .srch{background:#1c1c1e}
+.screen.dark .nav{background:rgba(18,18,20,.92)}
+.screen.dark .tg{background:#39393d}
+.screen.dark .tg.on{background:#30d158}
+.screen.dark .sheet{background:#1c1c1e;color:#fff}
+.screen.dark .pwrow{background:#2c2c2e;color:#fff}
+.screen.dark .pwrow input{background:none;color:#fff}
+.screen.dark .tsbox{background:#1c1c1e;color:#fff}
+.screen.dark .tsprev{color:#ddd}
+.screen.dark .gm{background:#1f1f1f}
+.screen.dark .gm-bar{background:#2d2f31;color:#c4c7c5}
+.screen.dark .gm-ph,.screen.dark .gm-label,.screen.dark .gm-snip,.screen.dark .gm-time,.screen.dark .gm-star{color:#9aa0a6}
+.screen.dark .gm-from,.screen.dark .gm-subj{color:#c4c7c5}
+.screen.dark .gm-row.unread .gm-from,.screen.dark .gm-row.unread .gm-subj,.screen.dark .gm-row.unread .gm-time{color:#fff}
+.screen.dark .gm-row:active{background:#333}
+.screen.dark .gm-compose{background:#004a77;color:#c2e7ff}
+.screen.dark .gm-bottom{background:#2d2f31}
+.screen.dark .gm-tab{color:#c4c7c5}.screen.dark .gm-tab.act{background:#004a77}
+.screen.dark .gm-tool,.screen.dark .gm-backbtn{color:#c4c7c5}
+.screen.dark .gm-h,.screen.dark .gm-body{color:#e3e3e3}
+.screen.dark .chip{background:#3c4043;color:#ccc}
+.screen.dark .gm-actions button{background:#1f1f1f;color:#e3e3e3;border-color:#5f6368}
+.screen.dark .msgs,.screen.dark .thread{background:#000;color:#fff}
+.screen.dark .mrow .mm{border-bottom-color:#38383a}
+.screen.dark .bub.them{background:#262629;color:#fff}
+.screen.dark .compose-bar{background:#000}
+.screen.dark .compose-bar div{border-color:#3a3a3c}
+.screen.dark .phone{background:#000;color:#fff}
+.screen.dark .key{background:#333;color:#fff}
+.screen.dark .key small{color:#ddd}
+.screen.dark .key:active{background:#555}
+.screen.dark .ptabs{background:#121212;border-top-color:#2c2c2e}
+.screen.dark .photos,.screen.dark .safari,.screen.dark .generic{background:#000;color:#fff}
+.screen.dark .favs div{color:#ddd}
+.screen.dark .sfbar{background:#1c1c1e}
+.screen.dark .sfaddr{background:#2c2c2e;color:#bbb}
+.screen.dark .notif{background:rgba(38,38,40,.78);color:#fff}
+.screen.dark .notif .nt span{color:rgba(255,255,255,.55)}
+.device[data-ios="26"] .screen.dark .notif{background:rgba(30,30,32,.5);border-color:rgba(255,255,255,.2)}
+.device[data-ios="26"] .screen.dark .back{background:rgba(44,44,46,.85);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.15)}
+
 /* ---------- panel ---------- */
 #panel{width:390px;flex:none;background:#fff;border-left:1px solid #d9dde3;overflow-y:auto;padding:22px 22px 30px}
 #panel h1{font-size:22px;margin:0}
@@ -303,6 +408,14 @@ details.which ul{margin:6px 0 0;padding-left:18px;line-height:1.55}
 .foot{font-size:11px;color:#9ca3af;margin-top:24px;line-height:1.4}
 label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px;cursor:pointer}
 .vnote{font-size:12.5px;color:#4b5563;margin-top:8px;line-height:1.45}
+.lrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lrow>span{width:92px;flex:none;font-size:13px;color:#374151}
+.lrow .seg{flex:1}
+.seg.sm button{padding:6px 4px;font-size:13px}
+.walls{display:flex;gap:8px}
+.walls button{width:36px;height:36px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #d9dde3;cursor:pointer;padding:0}
+.walls button.on{box-shadow:0 0 0 2px #111}
+.sits label.chk{font-size:13.5px;margin-bottom:5px}
 </style>
 </head>
 <body>
@@ -311,11 +424,12 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
     <div class="device" id="device" data-ios="18">
       <div class="hw silent"></div><div class="hw vup"></div><div class="hw vdn"></div>
       <div class="hw side" id="sideBtn" title="Side button (lock / wake)"></div>
+      <div class="speaker"></div><div class="fcam"></div><div id="homeBtn" title="Home button"></div>
       <div class="screen" id="screen" data-layer="home">
-        <div class="notch"></div>
-        <div class="statusbar"><span class="tnow" id="sbTime"></span><span class="sb-right" id="sbRight"></span></div>
+        <div class="notch"></div><div class="island"></div>
+        <div class="statusbar"><span class="sbL"><span id="sbLeft"></span><span class="tnow" id="sbTime"></span><span id="sbFocus"></span></span><span class="sb-right" id="sbRight"></span></div>
         <div class="layer wall" id="home">
-          <div id="pages"><div class="page" id="pg0"></div><div class="page" id="pg1"></div></div>
+          <div id="pages"></div>
           <div class="searchpill" data-act="spot"><svg width="12" height="12" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#fff" stroke-width="3" fill="none"/><path d="M15 15l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Search</div>
           <div class="dock" id="dock"></div>
         </div>
@@ -337,7 +451,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
 
 <aside id="panel">
   <h1>Phone Coach</h1>
-  <div class="sub">iPhone 13 · practice &amp; phone-support guide</div>
+  <div class="sub">iPhone · practice &amp; phone-support guide</div>
   <div class="devsw"><span>iPhone</span><a href="samsung.html">Samsung</a><a href="android.html">Pixel / Moto</a></div>
   <details class="which"><summary>Not sure which phone they have?</summary><ul>
     <li>Ask what’s printed on the <b>back</b>: an Apple logo → iPhone · “SAMSUNG” → Samsung · a “G” → Google Pixel · a “M” wing logo → Motorola</li>
@@ -345,9 +459,32 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
     <li>Android but not Samsung? Use <b>Pixel / Moto</b> — OnePlus, Nokia, TCL and most prepaid phones are close to it.</li></ul></details>
 
   <div class="sec">
+    <div class="sec-h">Model <span style="text-transform:none;font-weight:400">— ask: “is there a round button under the screen?”</span></div>
+    <div class="seg" id="modelSeg"><button data-v="notch" class="on">Face ID (notch)</button><button data-v="island">Dynamic Island</button><button data-v="home">Home button</button></div>
+    <div class="vnote" id="modelNote"></div>
+  </div>
+
+  <div class="sec">
     <div class="sec-h">iOS version</div>
     <div class="seg" id="iosSeg"><button data-v="18" class="on">iOS 17 / 18</button><button data-v="26">iOS 26</button></div>
     <div class="vnote" id="vnote"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h">Phone look</div>
+    <div class="lrow"><span>Appearance</span><div class="seg sm" id="darkSeg"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div>
+    <div class="lrow"><span>Wallpaper</span><div class="walls" id="wallSw"><button data-v="default" title="default" style="background:linear-gradient(160deg,#2b1f6b,#8a4f9e 50%,#f08a72)"></button><button data-v="ocean" title="ocean" style="background:linear-gradient(170deg,#0b3d66,#1572a8 50%,#47c1d6)"></button><button data-v="meadow" title="meadow" style="background:linear-gradient(180deg,#f7b267,#f4845f 45%,#7fb069 62%,#3d6b35)"></button><button data-v="graphite" title="graphite" style="background:linear-gradient(160deg,#1c1c1e,#4a4a52)"></button></div></div>
+    <div class="lrow"><span>Text size</span><div class="seg sm" id="textSeg"><button data-v="default" class="on">Default</button><button data-v="large">Large</button><button data-v="largest">Largest</button></div></div>
+    <div class="lrow"><span>Home screen</span><div class="seg sm" id="busySeg"><button data-v="tidy" class="on">Tidy</button><button data-v="busy">Busy</button></div></div>
+    <div class="sec-h" style="margin-top:14px">Starting situation</div>
+    <div class="sits" id="sits">
+      <label class="chk"><input type="checkbox" data-k="airplane"> Airplane mode on</label>
+      <label class="chk"><input type="checkbox" data-k="wifiOff"> Wi‑Fi turned off</label>
+      <label class="chk"><input type="checkbox" data-k="lowbatt"> Low battery (12%)</label>
+      <label class="chk"><input type="checkbox" data-k="dnd"> Do Not Disturb (Focus) on</label>
+      <label class="chk"><input type="checkbox" data-k="many"> Lots of notifications</label>
+    </div>
+    <div class="vnote">Used when no lesson is running, and by “Reset phone”. Lessons always start from a clean phone.</div>
   </div>
 
   <div class="sec">
@@ -363,23 +500,15 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
   </div>
 
   <div class="sec">
-    <div class="sec-h">Gesture cheat-sheet (iPhone 13 · no Home button)</div>
-    <ul class="cheat">
-      <li><b>Go home:</b> swipe up from the bottom bar</li>
-      <li><b>Notifications:</b> swipe down from the top-left (by the time)</li>
-      <li><b>Control Center</b> (flashlight, Wi-Fi): swipe down from the top-right (by the battery)</li>
-      <li><b>Search for an app:</b> swipe down in the middle of the Home Screen</li>
-      <li><b>More apps:</b> swipe left/right on the Home Screen</li>
-      <li><b>Go back in an app:</b> tap ‹ top-left, or swipe right from the left edge</li>
-      <li><b>Wake / lock:</b> press the side button (right edge)</li>
-    </ul>
+    <div class="sec-h" id="cheatH"></div>
+    <ul class="cheat" id="cheat"></ul>
     <div class="vnote">Mouse: click = tap, click-and-drag = swipe.</div>
   </div>
 
   <div class="foot">Internal training aid. A look-alike, not the real iOS — not affiliated with Apple or Google. Layouts are approximate.</div>
 </aside>
 
-<script src="keyboard.js?v=3"></script>
+<script src="keyboard.js?v=5"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const screenEl=$('#screen'), device=$('#device'), stage=$('#stage');
@@ -415,12 +544,41 @@ const APPS={
  whatsapp:{name:'WhatsApp',bg:'linear-gradient(#5ef27a,#22b84a)',g:SVG('<circle cx="30" cy="29" r="15" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M17 44l3-8 5 5z" fill="#fff"/><path d="M25 23c1-1 2 0 2 1l1 2c0 1-1 1-1 2 1 2 2 3 4 4 1 0 1-1 2-1l2 1c1 0 2 1 1 2-1 2-3 2-4 2-4-1-8-5-9-9 0-1 1-3 2-4z" fill="#fff"/>')},
  health:{name:'Health',bg:'#fff',g:SVG('<path d="M30 46S12 35 12 24a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 11-18 22-18 22z" fill="#ff2d55"/>')},
 };
+const TXT=(t,c,sz=26,w=700,f='Arial')=>SVG(`<text x="30" y="${30+sz*.36}" text-anchor="middle" font-size="${sz}" font-weight="${w}" font-family="${f}" fill="${c}">${t}</text>`);
+Object.assign(APPS,{
+ amazon:{name:'Amazon',bg:'#232f3e',filler:1,g:SVG('<text x="30" y="36" text-anchor="middle" font-size="34" font-weight="700" font-family="Arial" fill="#fff">a</text><path d="M17 41q13 7 26 0" stroke="#ff9900" stroke-width="3" fill="none" stroke-linecap="round"/>')},
+ walmart:{name:'Walmart',bg:'#0071dc',filler:1,g:SVG([...Array(6)].map((_,i)=>`<ellipse cx="30" cy="19" rx="3.4" ry="8" fill="#ffc220" transform="rotate(${i*60} 30 30)"/>`).join(''))},
+ netflix:{name:'Netflix',bg:'#000',filler:1,g:TXT('N','#e50914',42)},
+ zoom:{name:'Zoom',bg:'#2d8cff',filler:1,g:SVG('<rect x="12" y="21" width="25" height="18" rx="4" fill="#fff"/><path d="M38 27l10-6v18l-10-6z" fill="#fff"/>')},
+ instagram:{name:'Instagram',bg:'linear-gradient(45deg,#fdc468,#df4996 55%,#4f5bd5)',filler:1,g:SVG('<rect x="14" y="14" width="32" height="32" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="30" cy="30" r="7.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="40" cy="20" r="2.2" fill="#fff"/>')},
+ tiktok:{name:'TikTok',bg:'#000',filler:1,g:SVG('<text x="31.5" y="43" text-anchor="middle" font-size="34" font-weight="700" fill="#25f4ee">♪</text><text x="28.5" y="41" text-anchor="middle" font-size="34" font-weight="700" fill="#fe2c55">♪</text><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">♪</text>')},
+ spotify:{name:'Spotify',bg:'#121212',filler:1,g:SVG('<circle cx="30" cy="30" r="19" fill="#1ed760"/><path d="M19 24q12-4 23 2M20 31q10-3 19 2M21 37q8-2 15 1" stroke="#121212" stroke-width="3" fill="none" stroke-linecap="round"/>')},
+ uber:{name:'Uber',bg:'#000',filler:1,g:TXT('Uber','#fff',17)},
+ cvs:{name:'CVS',bg:'#cc0000',filler:1,g:SVG('<path d="M30 45S14 35 14 25a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 10-16 20-16 20z" fill="#fff"/>')},
+ chase:{name:'Chase',bg:'#117aca',filler:1,g:SVG('<path d="M23 13h14l10 10v14L37 47H23L13 37V23z" fill="#fff"/><rect x="24" y="24" width="12" height="12" fill="#117aca"/>')},
+ paypal:{name:'PayPal',bg:'#fff',filler:1,g:TXT('P','#003087',38,700,'Verdana')},
+ hulu:{name:'Hulu',bg:'#1ce783',filler:1,g:TXT('hulu','#000',18)},
+ pinterest:{name:'Pinterest',bg:'#fff',filler:1,g:SVG('<circle cx="30" cy="30" r="19" fill="#e60023"/><text x="30" y="42" text-anchor="middle" font-size="30" font-weight="700" font-family="Georgia" fill="#fff">P</text>')},
+ x:{name:'X',bg:'#000',filler:1,g:TXT('X','#fff',30,400)},
+ weatherch:{name:'The Weather Channel',bg:'#1d3f8f',filler:1,g:SVG('<rect x="12" y="12" width="36" height="36" rx="3" fill="none" stroke="#fff" stroke-width="2"/><text x="30" y="25" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial" fill="#fff">The</text><text x="30" y="34" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial" fill="#fff">Weather</text><text x="30" y="43" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial" fill="#fff">Channel</text>')},
+ ring:{name:'Ring',bg:'#1c9ad6',filler:1,g:TXT('ring','#fff',20)},
+});
+const FILLERS=['amazon','netflix','walmart','instagram','zoom','spotify','tiktok','chase','uber','cvs','paypal','hulu','pinterest','x','weatherch','ring'];
 const PAGES=[
  ['facetime','calendar','photos','camera','mail','clock','maps','weather','reminders','notes','appstore','settings','wallet','health','calculator','files'],
  ['facebook','youtube','google','chrome','whatsapp','gmail']
 ];
 const DOCK=['phone','safari','messages','music'];
 const ALLAPPS=Object.keys(APPS);
+function homePages(){
+  if(!LOOK.busy)return PAGES;
+  const cap=4*(MODEL==='home'?5:6),F=FILLERS.slice();
+  const p0=PAGES[0].concat(F.splice(0,cap-16));
+  const k=Math.min(F.length-3,cap-6),mix=F.splice(0,k),base=['facebook','youtube','google','chrome','whatsapp'],p1=[];
+  while(base.length||mix.length){if(mix.length)p1.push(mix.shift());if(base.length)p1.push(base.shift());}
+  p1.splice(Math.min(9,p1.length),0,'gmail');   // Gmail stays on page 2, buried in the middle
+  return [p0,p1,F];
+}
 
 const EMAILS=[
  {from:'Amazon.com',c:'#ff9900',subj:'Your package has shipped!',snip:'Good news — your order of "Large Print Crossword Book" is on its way. Arriving Friday.',time:'9:32 AM',unread:true},
@@ -439,12 +597,37 @@ const TS_LEVELS=[.85,.92,1,1.12,1.25,1.4,1.55];
 
 /* ---------- state ---------- */
 let S;
-function freshState(){return{layer:'home',overlay:null,page:0,app:null,stack:[],off:false,
- wifiOn:true,wifi:null,bt:true,airplane:false,flash:false,tsI:2,bold:false,dial:'',sheet:null,joining:false,
- notifs:[{id:1,app:'gmail',title:'Amazon.com',body:'Your package has shipped! Arriving Friday.',time:'9m ago',ref:0},
-         {id:2,app:'messages',title:'Sarah',body:'Call me when you get a chance 😊',time:'1h ago',ref:0},
-         {id:3,app:'facebook',title:'Facebook',body:'Linda Morris commented on your photo.',time:'2h ago'}],
- emails:EMAILS.map(e=>({...e})),threads:THREADS.map(t=>({...t}))};}
+let MODEL='notch',H=844;
+const LOOK={dark:false,wall:'default',text:'default',busy:false};
+const SIT={airplane:false,wifiOff:false,lowbatt:false,dnd:false,many:false};
+const TSI={default:2,large:4,largest:6};
+const MORE_NOTIFS=[
+ {id:4,app:'weather',title:'Weather',body:'Rain starting in about 20 minutes.',time:'3h ago'},
+ {id:5,app:'calendar',title:'Dentist',body:'Tomorrow at 9:00 AM',time:'3h ago'},
+ {id:6,app:'mail',title:'Walgreens',body:'Your weekly savings are here!',time:'4h ago'},
+ {id:7,app:'photos',title:'Memories',body:'You have a new memory: “Summer 2024”',time:'5h ago'},
+ {id:8,app:'youtube',title:'YouTube',body:'New video from This Old House',time:'6h ago'},
+ {id:9,app:'messages',title:'Mike',body:'Did you get the pictures I sent?',time:'7h ago'},
+ {id:10,app:'facebook',title:'Facebook',body:'You have 3 new friend suggestions.',time:'8h ago'},
+ {id:11,app:'appstore',title:'App Store',body:'12 updates available',time:'Yesterday'},
+];
+// Lessons always get a clean phone; the "Starting situation" options only apply to free exploring.
+function freshState(){
+  const s={layer:'home',overlay:null,page:0,app:null,stack:[],off:false,
+   wifiOn:true,wifi:null,bt:true,airplane:false,flash:false,dnd:false,batt:87,tsI:TSI[LOOK.text]||2,bold:false,dial:'',sheet:null,joining:false,
+   notifs:[{id:1,app:'gmail',title:'Amazon.com',body:'Your package has shipped! Arriving Friday.',time:'9m ago',ref:0},
+           {id:2,app:'messages',title:'Sarah',body:'Call me when you get a chance 😊',time:'1h ago',ref:0},
+           {id:3,app:'facebook',title:'Facebook',body:'Linda Morris commented on your photo.',time:'2h ago'}],
+   emails:EMAILS.map(e=>({...e})),threads:THREADS.map(t=>({...t}))};
+  if(!SC){
+    if(SIT.airplane){s.airplane=true;s.wifiOn=false;}
+    if(SIT.wifiOff)s.wifiOn=false;
+    if(SIT.lowbatt)s.batt=12;
+    if(SIT.dnd)s.dnd=true;
+    if(SIT.many)s.notifs=s.notifs.concat(MORE_NOTIFS.map(n=>({...n})));
+  }
+  return s;
+}
 
 /* ---------- helpers ---------- */
 function clock(){const d=new Date();return (d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');}
@@ -459,6 +642,8 @@ function badgeCount(id){
   if(id==='messages')return S.threads.filter(t=>t.unread).length;
   if(id==='settings')return 1;
   if(id==='facebook')return 7;
+  if(id==='instagram')return 3;
+  if(id==='appstore')return LOOK.busy?12:0;
   if(id==='phone')return 1;
   return 0;
 }
@@ -469,7 +654,7 @@ function tile(id,label=true){
 const G={
  wifi:c=>`<svg width="17" height="13" viewBox="0 0 24 18"><path d="M12 17l-3.2-3.6a4.6 4.6 0 0 1 6.4 0zM5.3 10.3a9.6 9.6 0 0 1 13.4 0l-2 2.2a6.6 6.6 0 0 0-9.4 0zM1.6 6.4a15 15 0 0 1 20.8 0l-2 2.2a12 12 0 0 0-16.8 0z" fill="${c}"/></svg>`,
  bars:c=>`<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="${c}"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="${c}"/><rect x="10" y="3" width="3" height="9" rx="1" fill="${c}"/><rect x="15" y="0" width="3" height="12" rx="1" fill="${c}"/></svg>`,
- batt:c=>`<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="${c}" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="${c}"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="${c}" opacity=".4"/></svg>`,
+ batt:(c,l=87)=>`<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="${c}" opacity=".4"/><rect x="2" y="2" width="${Math.max(2,20*l/100)}" height="9" rx="2" fill="${l<20?'#ff3b30':c}"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="${c}" opacity=".4"/></svg>`,
  plane:c=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="${c}"/></svg>`,
  bt:c=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17" stroke="${c}" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>`,
  ant:c=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 10v11M8 6a5 5 0 0 0 0 8M16 6a5 5 0 0 1 0 8M5 3a9 9 0 0 0 0 14M19 3a9 9 0 0 1 0 14" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
@@ -495,41 +680,56 @@ const G={
 
 /* ---------- renderers ---------- */
 function render(){
-  device.dataset.ios=IOS;
+  device.dataset.ios=IOS;device.dataset.model=MODEL;device.dataset.wall=LOOK.wall;
+  screenEl.classList.toggle('dark',LOOK.dark);
   renderStatus();renderHome();renderLock();renderNC();renderCC();renderApp();
   screenEl.dataset.layer=S.layer;
   screenEl.dataset.overlay=S.overlay||'';
   screenEl.classList.toggle('off',S.off);
   const lightApp=S.layer==='app'&&!S.overlay&&APPS[S.app]&&APPS[S.app].light!==false&&!(S.app==='phone'&&topV().name==='calling');
-  screenEl.classList.toggle('dark-sb',lightApp);
+  screenEl.classList.toggle('dark-sb',lightApp&&!LOOK.dark);
 }
 function renderStatus(){
-  const c='var(--sb)';
-  let net='';
-  if(S.airplane) net=G.plane(c);
-  else net=G.bars(c)+(S.wifiOn&&S.wifi?G.wifi(c):'<span style="font-size:14px">5G</span>');
-  if(S.airplane&&S.wifiOn&&S.wifi) net+=G.wifi(c);
-  $('#sbRight').innerHTML=net+G.batt(c);
+  const c='var(--sb)',sm=x=>x.replace(/width="18" height="18"/,'width="14" height="14"');
+  const moon=S.dnd?sm(G.moon(c)):'';
+  const wifiUp=S.wifiOn&&S.wifi;
+  if(MODEL==='home'){
+    $('#sbLeft').innerHTML=(S.airplane?sm(G.plane(c)):G.bars(c)+'<span>T-Mobile</span>')+(wifiUp?G.wifi(c):(S.airplane?'':'<span>LTE</span>'));
+    $('#sbFocus').innerHTML='';
+    $('#sbRight').innerHTML=moon+`<span>${S.batt}%</span>`+G.batt(c,S.batt);
+  }else{
+    let net=S.airplane?G.plane(c):G.bars(c)+(wifiUp?G.wifi(c):'<span style="font-size:14px">5G</span>');
+    if(S.airplane&&wifiUp)net+=G.wifi(c);
+    $('#sbLeft').innerHTML='';$('#sbFocus').innerHTML=moon;
+    $('#sbRight').innerHTML=net+G.batt(c,S.batt);
+  }
   $('#sbTime').textContent=clock();
 }
 function renderHome(){
-  $('#pg0').innerHTML=PAGES[0].map(id=>tile(id)).join('');
-  $('#pg1').innerHTML=PAGES[1].map(id=>tile(id)).join('');
+  const P=homePages();
+  if(S.page>P.length-1)S.page=P.length-1;
+  $('#pages').innerHTML=P.map(pg=>`<div class="page">${pg.map(id=>tile(id)).join('')}</div>`).join('');
+  $('#pages').style.width=(390*P.length)+'px';
   $('#dock').innerHTML=DOCK.map(id=>tile(id,false)).join('');
   $('#pages').style.transform=`translateX(${-390*S.page}px)`;
+  $('#home').style.setProperty('--hl',1+(TS_LEVELS[S.tsI]-1)*.6);
+}
+function notifList(max){
+  const shown=S.notifs.slice(0,max),more=S.notifs.length-shown.length;
+  return shown.map(notifHTML).join('')+(more>0?`<div class="nmore">+${more} more notification${more>1?'s':''}</div>`:'');
 }
 function notifHTML(n){
   return `<div class="notif" data-act="notif" data-id="${n.id}" data-app="${n.app}">${iconHTML(n.app,38)}<div class="nb"><div class="nt"><b>${n.title}</b><span>${n.time}</span></div><div>${n.body}</div></div></div>`;
 }
 function renderLock(){
   $('#lock').innerHTML=`<div class="lk-date">${dateStr()}</div><div class="lk-time tnow">${clock()}</div>
-   <div class="notifs">${S.notifs.map(notifHTML).join('')}</div>
+   <div class="notifs">${notifList(MODEL==='home'?3:4)}</div>
    <div class="lk-bottom"><div class="lkbtn ${S.flash?'on':''}" data-act="flash">${G.flash('currentColor')}</div><div class="lkbtn">${G.cam('currentColor')}</div></div>
-   <div class="lk-hint">Swipe up to open</div>`;
+   <div class="lk-hint">${MODEL==='home'?'Press home to open':'Swipe up to open'}</div>`;
 }
 function renderNC(){
   $('#nc').innerHTML=`<div class="lk-date">${dateStr()}</div><div class="lk-time tnow">${clock()}</div>
-   ${S.notifs.length?`<div class="notifs">${S.notifs.map(notifHTML).join('')}</div>`:'<div class="empty">No Older Notifications</div>'}`;
+   ${S.notifs.length?`<div class="notifs">${notifList(MODEL==='home'?5:6)}</div>`:'<div class="empty">No Older Notifications</div>'}`;
 }
 function renderCC(){
   const w=S.wifiOn, cell=!S.airplane;
@@ -543,7 +743,7 @@ function renderCC(){
    <div class="tile w2 h2" style="flex-direction:column;gap:8px;color:rgba(255,255,255,.7)"><span style="font-size:14px">Not Playing</span><span style="font-size:18px;letter-spacing:4px;white-space:nowrap">◀◀&nbsp;&nbsp;▶&nbsp;&nbsp;▶▶</span></div>
    <div class="tile">${G.lockrot('currentColor')}</div>
    <div class="tile">${G.mirror('currentColor')}</div>
-   <div class="tile w2" style="gap:8px">${G.moon('currentColor')}<span style="font-size:14px">Focus</span></div>
+   <div class="tile w2 ${S.dnd?'on':''}" style="gap:8px" data-act="toggle" data-key="dnd" aria-label="Focus">${G.moon(S.dnd?'#5e5ce6':'currentColor')}<span style="font-size:14px">${S.dnd?'Do Not Disturb':'Focus'}</span></div>
    <div class="tile h2 slider"><div class="fill" style="height:65%"></div><div class="si">☀</div></div>
    <div class="tile h2 slider"><div class="fill" style="height:45%"></div><div class="si">🔈</div></div>
    <div class="tile ${S.flash?'on':''}" data-act="flash" aria-label="Flashlight">${G.flash('currentColor')}</div>
@@ -610,8 +810,8 @@ const VIEWS={
      </div><div style="height:40px"></div></div>`;
   },
   wifi(){
-    const nets=NETS.filter(n=>n.n!==S.wifi).map(n=>`<div class="row" data-act="net" data-net="${n.n}"><span class="check"></span><div class="rb"><span class="lbl2">${n.n}</span>${n.lock?'<svg width="11" height="14" viewBox="0 0 11 14"><rect x="0" y="6" width="11" height="8" rx="2" fill="#000"/><path d="M2.5 6V4a3 3 0 0 1 6 0v2" stroke="#000" stroke-width="1.6" fill="none"/></svg>':''}${G.wifi('#000')}<span class="val" style="color:#007aff;font-size:1.2em">ⓘ</span></div></div>`).join('');
-    const cur=S.wifi?`<div class="row"><span class="check">✓</span><div class="rb"><span class="lbl2">${S.wifi}</span>${G.wifi('#000')}<span class="val" style="color:#007aff;font-size:1.2em">ⓘ</span></div></div>`:'';
+    const nets=NETS.filter(n=>n.n!==S.wifi).map(n=>`<div class="row" data-act="net" data-net="${n.n}"><span class="check"></span><div class="rb"><span class="lbl2">${n.n}</span>${n.lock?'<svg width="11" height="14" viewBox="0 0 11 14"><rect x="0" y="6" width="11" height="8" rx="2" fill="currentColor"/><path d="M2.5 6V4a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>':''}${G.wifi('currentColor')}<span class="val" style="color:#007aff;font-size:1.2em">ⓘ</span></div></div>`).join('');
+    const cur=S.wifi?`<div class="row"><span class="check">✓</span><div class="rb"><span class="lbl2">${S.wifi}</span>${G.wifi('currentColor')}<span class="val" style="color:#007aff;font-size:1.2em">ⓘ</span></div></div>`:'';
     const joining=S.joining?`<div class="row"><span class="check"><span class="spin"></span></span><div class="rb"><span class="lbl2">${S.sheetDone}</span></div></div>`:'';
     return `<div class="scroll set">${nav('Wi-Fi','Settings')}
       <div class="group" style="margin-top:10px">
@@ -631,7 +831,7 @@ const VIEWS={
   display(){
     return `<div class="scroll set">${nav('Display & Brightness','Settings')}
       <div class="ghead" style="margin-top:10px">Appearance</div>
-      <div class="group" style="padding:16px;display:flex;justify-content:space-around;text-align:center"><div><div style="width:70px;height:120px;border-radius:12px;background:#fff;border:1px solid #ccc;margin-bottom:6px"></div>Light<br><span style="color:#007aff">✓</span></div><div><div style="width:70px;height:120px;border-radius:12px;background:#1c1c1e;margin-bottom:6px"></div>Dark<br>○</div></div>
+      <div class="group" style="padding:16px;display:flex;justify-content:space-around;text-align:center"><div data-act="appearance" data-v="light" style="cursor:pointer"><div style="width:70px;height:120px;border-radius:12px;background:#fff;border:1px solid #ccc;margin-bottom:6px"></div>Light<br>${LOOK.dark?'○':'<span style="color:#007aff">✓</span>'}</div><div data-act="appearance" data-v="dark" style="cursor:pointer"><div style="width:70px;height:120px;border-radius:12px;background:#1c1c1e;border:1px solid #444;margin-bottom:6px"></div>Dark<br>${LOOK.dark?'<span style="color:#0a84ff">✓</span>':'○'}</div></div>
       <div class="group">
         ${row({label:'Text Size',view:'textsize'})}
         ${row({label:'Bold Text',toggle:'bold'})}
@@ -706,7 +906,7 @@ function sheetHTML(){
 }
 function genericApp(){
   const a=APPS[S.app];
-  return `<div class="scroll generic">${iconHTML(S.app,90)}<div style="font-size:1.4em;font-weight:600">${a.name}</div><div class="muted">This app isn’t simulated in the trainer.<br>Swipe up from the bottom to go home.</div></div>`;
+  return `<div class="scroll generic">${iconHTML(S.app,90)}<div style="font-size:1.4em;font-weight:600">${a.name}</div><div class="muted">This app isn’t simulated in the trainer.<br>${MODEL==='home'?'Press the Home button to go home.':'Swipe up from the bottom to go home.'}</div></div>`;
 }
 function renderApp(){
   const el=$('#app');
@@ -717,7 +917,7 @@ function renderApp(){
   el.dataset.key=key;
   el.style.setProperty('--ts',TS_LEVELS[S.tsI]);
   el.style.setProperty('--bw',S.bold?600:400);
-  const TOPBG={settings:'rgba(242,242,247,.96)',gmail:'#fff',messages:'#fff',photos:'#fff',safari:'#fff',phone:'#fff'};
+  const TOPBG=LOOK.dark?{settings:'rgba(0,0,0,.96)',gmail:'#1f1f1f',messages:'#000',photos:'#000',safari:'#000',phone:'#000'}:{settings:'rgba(242,242,247,.96)',gmail:'#fff',messages:'#fff',photos:'#fff',safari:'#fff',phone:'#fff'};
   el.style.setProperty('--topbg',(S.app==='phone'&&topV().name==='calling')?'transparent':(TOPBG[S.app]||'transparent'));
   const n=el.querySelector('.scroll');if(n)n.scrollTop=st;
 }
@@ -756,7 +956,8 @@ function act(el){
    case 'notif':openNotif(+d.id);break;
    case 'back':back();break;
    case 'view':S.stack.push({name:d.view,arg:d.arg});render();emit('nav:'+d.view);break;
-   case 'toggle':S[d.key]=!S[d.key];render();emit('toggle:'+d.key);break;
+   case 'toggle':S[d.key]=!S[d.key];render();emit('toggle:'+d.key);emit(d.key+(S[d.key]?':on':':off'));break;
+   case 'appearance':LOOK.dark=d.v==='dark';save();syncPanel();render();break;
    case 'net':{
      const net=NETS.find(n=>n.n===d.net);
      if(!net.lock){S.wifi=net.n;render();emit('wifi:joined');}
@@ -780,6 +981,12 @@ function act(el){
    case 'shutter':{const f=$('#camflash');f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity .4s';f.style.opacity=0;});emit('photo');break;}
   }
 }
+$('#homeBtn').addEventListener('click',()=>{
+  if(S.off){S.off=false;S.layer='lock';render();emit('wake');return;}
+  if(S.overlay){closeOverlay();return;}
+  if(S.layer==='lock'){unlock();return;}
+  goHome();
+});
 $('#sideBtn').addEventListener('click',()=>{
   if(S.off){S.off=false;S.layer='lock';render();emit('wake');}
   else{S.off=true;S.overlay=null;S.layer='lock';S.sheet=null;render();emit('sleep');}
@@ -793,7 +1000,7 @@ screenEl.addEventListener('pointerdown',e=>{
   start={...local(e),t:Date.now()};
   // drag-to-scroll inside apps (like a finger on a real phone)
   const sc=e.target.closest('#app .scroll');
-  if(sc&&S.layer==='app'&&!S.overlay&&start.y>55&&start.y<790){start.sc=sc;start.top0=sc.scrollTop;start.lastY=start.y;start.lastT=performance.now();start.v=0;}
+  if(sc&&S.layer==='app'&&!S.overlay&&start.y>(MODEL==='home'?24:55)&&start.y<H-54){start.sc=sc;start.top0=sc.scrollTop;start.lastY=start.y;start.lastT=performance.now();start.v=0;}
   const p=start,dot=document.createElement('div');dot.className='touchdot';dot.style.left=p.x+'px';dot.style.top=p.y+'px';screenEl.appendChild(dot);setTimeout(()=>dot.remove(),650);
 });
 window.addEventListener('pointermove',e=>{
@@ -817,16 +1024,24 @@ window.addEventListener('pointerup',e=>{
   if(adx<12&&ady<12)return;
   suppressUntil=Date.now()+350;
   if(S.off)return;
-  if(sy>790&&dy<-40){
-    if(S.overlay)return closeOverlay();
-    if(S.layer==='lock')return unlock();
-    return goHome();
+  if(MODEL==='home'){
+    // Home-button iPhones: bottom edge up = Control Center, top edge down = notifications, Home button = home
+    if(sy>H-40&&dy<-40&&ady>adx){if(!S.overlay)openOverlay('cc');return;}
+    if(S.overlay){if((dy<-40||(S.overlay==='cc'&&dy>40))&&ady>adx)closeOverlay();return;}
+    if(sy<30&&dy>40){openOverlay('nc');return;}
+    if(S.layer==='lock')return;
+  }else{
+    if(sy>H-54&&dy<-40){
+      if(S.overlay)return closeOverlay();
+      if(S.layer==='lock')return unlock();
+      return goHome();
+    }
+    if(S.overlay){if(dy<-40&&ady>adx)closeOverlay();return;}
+    if(sy<55&&dy>40){openOverlay(sx>265?'cc':'nc');return;}
+    if(S.layer==='lock'){if(dy<-80)unlock();return;}
   }
-  if(S.overlay){if(dy<-40&&ady>adx)closeOverlay();return;}
-  if(sy<55&&dy>40){openOverlay(sx>265?'cc':'nc');return;}
-  if(S.layer==='lock'){if(dy<-80)unlock();return;}
   if(S.layer==='home'){
-    if(adx>ady&&adx>40){const np=Math.max(0,Math.min(PAGES.length-1,S.page+(dx<0?1:-1)));if(np!==S.page){S.page=np;render();emit('page:'+np);}return;}
+    if(adx>ady&&adx>40){const np=Math.max(0,Math.min(homePages().length-1,S.page+(dx<0?1:-1)));if(np!==S.page){S.page=np;render();emit('page:'+np);}return;}
     if(dy>40&&ady>adx){openOverlay('spot');return;}
   }
   if(S.layer==='app'&&sx<40&&dx>60&&adx>ady)back();
@@ -847,56 +1062,68 @@ screenEl.addEventListener('keydown',e=>{
 });
 
 /* ---------- lessons ---------- */
-let IOS='18', SC=null, stepI=0;
+let IOS='18', SC=null, stepI=0, STEPS=[];
+const HB=()=>MODEL==='home';
+const PRESS_HOME=(done,doTxt='Press the Home button')=>({do:doTxt,say:'Press the <b>round button below the screen</b> once.',hint:{tap:'#homeBtn'},done});
+const OPEN_CC=()=>HB()?{do:'Swipe up from the bottom',say:'Put your finger on the <b>very bottom edge</b> of the screen — just above the round button — and slide it <b>up</b>.',hint:{swipe:'up'},done:'cc:open'}
+                     :{do:'Swipe down from the top-right',say:'Put your finger at the <b>very top-right corner</b>, by the battery, and slide down.',hint:{swipe:'downR'},done:'cc:open'};
+const CLOSE_CC=()=>HB()?PRESS_HOME('cc:close','Press Home to close')
+                      :{do:'Swipe up to close',say:'To close this, swipe up from the <b>bottom</b> of the screen.',hint:{swipe:'up'},done:'cc:close'};
 const SCENARIOS=[
- {id:'wake',title:'Wake up & unlock',tip:'iPhone 13 has no Home button. If they have a passcode, the number pad appears after the swipe — they type their 6 digits. Face ID may unlock it just by looking at it.',
+ {id:'wake',title:'Wake up & unlock',tip:()=>HB()?'Phones with a Home button: if they set up Touch ID, just resting the finger on the Home button unlocks it. Otherwise a number pad appears for the passcode.':'Face ID iPhones have no Home button. If they have a passcode, the number pad appears after the swipe — they type their 6 digits. Face ID may unlock it just by looking at it.',
   setup(s){s.off=true;s.layer='lock';},
-  steps:[
+  steps:()=>[
    {do:'Press the side button',say:'Find the long button on the <b>right side</b> of the phone and press it once. The screen should light up.',hint:{tap:'#sideBtn'},done:'wake'},
-   {do:'Swipe up from the bottom',say:'Now put your finger on the <b>very bottom edge</b> of the glass and slide it straight up — like pushing a page up.',hint:{swipe:'up'},done:'unlock'}]},
- {id:'home',title:'Get back to the Home Screen',tip:'This works from inside <i>any</i> app. If they swipe too slowly from the middle, they will just scroll the app instead — start right at the bottom edge.',
+   HB()?{do:'Press the Home button',say:'Now press the <b>round button below the screen</b> once to open the phone.',hint:{tap:'#homeBtn'},done:'unlock'}
+       :{do:'Swipe up from the bottom',say:'Now put your finger on the <b>very bottom edge</b> of the glass and slide it straight up — like pushing a page up.',hint:{swipe:'up'},done:'unlock'}]},
+ {id:'home',title:'Get back to the Home Screen',tip:()=>HB()?'The Home button works from inside any app. Pressing it twice quickly shows recently used apps.':'This works from inside <i>any</i> app. If they swipe too slowly from the middle, they will just scroll the app instead — start right at the bottom edge.',
   setup(s){s.layer='app';s.app='gmail';s.stack=[{name:'root'}];},
-  steps:[
-   {do:'Swipe up from the bottom bar',say:'See the thin line at the very bottom of the screen? Put your finger <b>on that line</b> and slide it up quickly. That takes you back to your apps.',hint:{swipe:'up'},done:'home'}]},
+  steps:()=>[HB()?PRESS_HOME('home')
+   :{do:'Swipe up from the bottom bar',say:'See the thin line at the very bottom of the screen? Put your finger <b>on that line</b> and slide it up quickly. That takes you back to your apps.',hint:{swipe:'up'},done:'home'}]},
  {id:'gmail',title:'Find & open Gmail',tip:'Can’t find it at all? Use the “Search for an app” lesson — it finds any app in seconds.',
   setup(s){},
-  steps:[
+  steps:()=>[
    {do:'Swipe left to the next page',say:'Put your finger in the <b>middle of the screen</b> and slide it to the left, like turning a page in a book.',hint:{swipe:'left'},done:'page:1'},
    {do:'Tap the Gmail icon',say:'Look for a <b>white square with a red “M”</b> on it. It says Gmail underneath. Tap it once.',hint:{tap:'#home [data-app=gmail]'},done:'open:gmail'}]},
  {id:'notif',title:'Open a missed notification',tip:'Notifications also show on the Lock Screen — they can just tap one there. Swiping a notification left gives a Clear option.',
   setup(s){},
-  steps:[
-   {do:'Swipe down from the top-left',say:'Put your finger at the <b>very top-left corner</b> of the screen, right where the time is, and slide down.',hint:{swipe:'downL'},done:'nc:open'},
+  steps:()=>[
+   HB()?{do:'Swipe down from the top',say:'Put your finger on the <b>very top edge</b> of the screen and slide it down.',hint:{swipe:'downT'},done:'nc:open'}
+       :{do:'Swipe down from the top-left',say:'Put your finger at the <b>very top-left corner</b> of the screen, right where the time is, and slide down.',hint:{swipe:'downL'},done:'nc:open'},
    {do:'Tap the Gmail notification',say:'You will see your messages listed. Tap the one with the <b>red M</b> that says Amazon.',hint:{tap:'#nc [data-app=gmail]'},done:'open:gmail'}]},
  {id:'search',title:'Search for an app',tip:'Swiping down from the <i>top</i> opens notifications instead — the swipe needs to start in the middle. The “Search” button above the dock does the same thing.',
   setup(s){},
-  steps:[
+  steps:()=>[
    {do:'Swipe down in the middle',say:'Put your finger in the <b>middle of the screen</b> — not at the top — and slide down a little bit.',hint:{swipe:'downM'},done:'spot:open'},
    {do:'Type “gmail”',say:'A keyboard pops up. Type the letters <b>G - M - A - I - L</b>.',hint:{tap:'.spfield'},done:'spot:gmail'},
    {do:'Tap Gmail in the results',say:'Gmail shows up at the top under “Top Hits”. <b>Tap it</b>.',hint:{tap:'#spotRes [data-app=gmail]'},done:'open:gmail'}]},
  {id:'wifi',title:'Connect to Wi-Fi',tip:'The network name and password are usually on a sticker on the bottom or back of their internet router.',
   setup(s){},
-  steps:[
+  steps:()=>[
    {do:'Open Settings',say:'Find the <b>gray gear</b> icon called Settings and tap it.',hint:{tap:'#home [data-app=settings]'},done:'open:settings'},
    {do:'Tap Wi-Fi',say:'Near the top there’s a <b>blue square with curved lines</b> that says Wi-Fi. Tap that.',hint:{tap:'#app [data-view=wifi]'},done:'nav:wifi'},
    {do:'Tap your network name',say:'You’ll see a list of names. Tap <b>yours</b> — in this practice, it’s <b>NETGEAR42</b>.',hint:{tap:'#app [data-net="NETGEAR42"]'},done:'wifi:joined_or_sheet',alt:['sheet']},
    {do:'Type the password, tap Join',say:'Type the password carefully — capital letters matter. Then tap <b>Join</b> in the top-right corner.',hint:{tap:'#sheetJoin'},done:'wifi:joined'}]},
  {id:'text',title:'Make the text bigger',tip:'For even bigger text: Settings → Accessibility → Display & Text Size → Larger Text. Bold Text also helps a lot.',
-  setup(s){},
-  steps:[
+  setup(s){s.tsI=Math.min(s.tsI,4);},
+  steps:()=>[
    {do:'Open Settings',say:'Tap the <b>gray gear</b> icon called Settings.',hint:{tap:'#home [data-app=settings]'},done:'open:settings'},
    {do:'Tap Display & Brightness',say:'Slide the list up a little. Tap <b>Display &amp; Brightness</b> — it has a blue “AA” icon.',hint:{tap:'#app [data-view=display]'},done:'nav:display'},
    {do:'Tap Text Size',say:'Tap <b>Text Size</b>.',hint:{tap:'#app [data-view=textsize]'},done:'nav:textsize'},
    {do:'Drag the slider right',say:'At the bottom there’s a slider with a small A and a big A. <b>Drag the dot toward the big A</b>.',hint:{tap:'.tsbox'},done:'ts:bigger'}]},
  {id:'flash',title:'Flashlight on / off',tip:'On the Lock Screen there’s also a flashlight button in the bottom-left — press and hold it.',
   setup(s){},
-  steps:[
-   {do:'Swipe down from the top-right',say:'Put your finger at the <b>very top-right corner</b>, by the battery, and slide down.',hint:{swipe:'downR'},done:'cc:open'},
+  steps:()=>[OPEN_CC(),
    {do:'Tap the flashlight',say:'Find the button that looks like a <b>little flashlight</b> and tap it. Tap it again to turn it off.',hint:{tap:'#cc [data-act=flash]'},done:'flash:on'},
-   {do:'Swipe up to close',say:'To close this, swipe up from the <b>bottom</b> of the screen.',hint:{swipe:'up'},done:'cc:close'}]},
+   CLOSE_CC()]},
+ {id:'airplane',title:'Turn off Airplane mode',tip:'An <b>airplane</b> at the top of the screen instead of signal bars means no calls, texts or internet. After turning it off, Wi‑Fi may need turning back on too (the blue Wi‑Fi button in the same panel).',
+  setup(s){s.airplane=true;s.wifiOn=false;},
+  steps:()=>[OPEN_CC(),
+   {do:'Tap the orange airplane',say:'In the top-left box there’s an <b>orange circle with an airplane</b>. Tap it so it turns gray.',hint:{tap:'#cc [data-key=airplane]'},done:'airplane:off'},
+   CLOSE_CC()]},
  {id:'call',title:'Make a phone call',tip:'The Phone app remembers the last tab used — if they see a list instead of numbers, tap “Keypad” at the bottom.',
   setup(s){},
-  steps:[
+  steps:()=>[
    {do:'Open Phone',say:'At the bottom of the screen, tap the <b>green square with a white phone</b>.',hint:{tap:'#home [data-app=phone]'},done:'open:phone'},
    {do:'Dial 10 digits',say:'Type the number on the keypad, <b>including the area code</b>.',hint:{tap:'#app .keys'},done:'dial:10'},
    {do:'Tap the green button',say:'Now tap the big <b>green button</b> under the numbers.',hint:{tap:'#app [data-act=call]'},done:'call'}]},
@@ -908,7 +1135,7 @@ function stepMatches(st,e){
 }
 function emit(e){
   if(!SC)return;
-  const st=SC.steps[stepI];
+  const st=STEPS[stepI];
   if(st&&stepMatches(st,e)){stepI++;renderGuide();}
 }
 // wrap act to emit 'sheet' after password sheet opens
@@ -916,7 +1143,7 @@ const _act=act;
 act=function(el){_act(el);if(el.dataset.act==='net'&&S.sheet)emit('sheet');};
 
 function startLesson(id){
-  SC=SCENARIOS.find(s=>s.id===id);stepI=0;
+  SC=SCENARIOS.find(s=>s.id===id);stepI=0;STEPS=SC.steps();
   S=freshState();SC.setup(S);render();renderGuide();renderLessons();
 }
 function renderLessons(){
@@ -925,28 +1152,59 @@ function renderLessons(){
 function renderGuide(){
   const g=$('#guide');
   if(!SC){g.innerHTML='<div class="tip">Pick a lesson above for step-by-step guidance and “what to say” prompts — or just explore the phone freely.</div>';return;}
-  const cur=SC.steps[stepI];
-  g.innerHTML=`<h2>${SC.title}</h2><ol class="steps">${SC.steps.map((s,i)=>`<li class="${i<stepI?'done':i===stepI?'cur':''}">${s.do}</li>`).join('')}</ol>
+  const cur=STEPS[stepI];
+  g.innerHTML=`<h2>${SC.title}</h2><ol class="steps">${STEPS.map((s,i)=>`<li class="${i<stepI?'done':i===stepI?'cur':''}">${s.do}</li>`).join('')}</ol>
    ${cur?`<div class="say"><div class="say-h">Say to them</div><div class="say-t">${cur.say}</div></div>`:`<div class="win">✅ Done — they did it!</div>`}
-   ${SC.tip?`<div class="tip"><b>Tip:</b> ${SC.tip}</div>`:''}
+   ${SC.tip?`<div class="tip"><b>Tip:</b> ${typeof SC.tip==='function'?SC.tip():SC.tip}</div>`:''}
    <div class="gbtns"><button id="gRestart">↺ Restart lesson</button>${cur?'<button id="gSkip">Skip step ›</button>':''}<button id="gExit">Exit lesson</button></div>`;
   $('#gRestart').onclick=()=>startLesson(SC.id);
   if($('#gSkip'))$('#gSkip').onclick=()=>{stepI++;renderGuide();};
   $('#gExit').onclick=()=>{SC=null;renderGuide();renderLessons();};
 }
 $('#lessons').addEventListener('click',e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.id);});
-$('#resetBtn').onclick=()=>{S=freshState();if(SC){SC.setup(S);stepI=0;renderGuide();}render();};
+$('#resetBtn').onclick=()=>{if(SC)startLesson(SC.id);else{S=freshState();render();}};
 
 const VNOTES={
  '18':'Classic look. Back buttons show the word (e.g. “‹ Settings”). iOS 17 looks the same for everything in these lessons.',
  '26':'“Liquid Glass” look: see-through glassy icons, dock and buttons. <b>Back buttons are a round ‹ circle with no word</b> — tell them “tap the arrow in the circle, top-left.”'
 };
 $('#iosSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;IOS=b.dataset.v;
-  [...$('#iosSeg').children].forEach(x=>x.classList.toggle('on',x===b));$('#vnote').innerHTML=VNOTES[IOS];render();});
+  [...$('#iosSeg').children].forEach(x=>x.classList.toggle('on',x===b));$('#vnote').innerHTML=VNOTES[IOS];save();render();});
+const MODELS={
+ notch:{name:'Face ID iPhone (notch)',note:'iPhone X through 14, plus 16e: a black notch at the top, <b>no Home button</b>. Swipe up from the bottom to go home.'},
+ island:{name:'iPhone 14 Pro – 16',note:'iPhone 14 Pro, 15 and 16: a black pill (“Dynamic Island”) at the top instead of a notch. Everything works the same as the notch phones.'},
+ home:{name:'iPhone SE / 8 (Home button)',note:'iPhone SE (2nd/3rd gen), 8 and older: a round <b>Home button</b> under the screen. Press it to go home and to open the phone. Control Center = swipe <b>up</b> from the bottom.'}};
+function renderCheat(){
+  $('#cheatH').textContent='Gesture cheat-sheet ('+MODELS[MODEL].name+')';
+  $('#cheat').innerHTML=(HB()?
+   ['<b>Go home:</b> press the round Home button','<b>Notifications:</b> swipe down from the top edge','<b>Control Center</b> (flashlight, Wi‑Fi): swipe <b>up</b> from the bottom edge']:
+   ['<b>Go home:</b> swipe up from the bottom bar','<b>Notifications:</b> swipe down from the top-left (by the time)','<b>Control Center</b> (flashlight, Wi‑Fi): swipe down from the top-right (by the battery)'])
+   .concat(['<b>Search for an app:</b> swipe down in the middle of the Home Screen','<b>More apps:</b> swipe left/right on the Home Screen','<b>Go back in an app:</b> tap ‹ top-left, or swipe right from the left edge',
+    HB()?'<b>Wake / unlock:</b> press the side button (right edge), then the Home button':'<b>Wake / lock:</b> press the side button (right edge)'])
+   .map(x=>`<li>${x}</li>`).join('');
+}
+function save(){try{localStorage.setItem('pc-iphone',JSON.stringify({ios:IOS,model:MODEL,look:LOOK,sit:SIT}));}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('pc-iphone')||'{}');
+  if(o.ios==='18'||o.ios==='26')IOS=o.ios;if(MODELS[o.model])MODEL=o.model;Object.assign(LOOK,o.look||{});Object.assign(SIT,o.sit||{});}catch(e){}}
+function setSeg(id,v){[...$(id).children].forEach(x=>x.classList.toggle('on',x.dataset.v===v));}
+function syncPanel(){
+  setSeg('#iosSeg',IOS);setSeg('#modelSeg',MODEL);setSeg('#darkSeg',LOOK.dark?'dark':'light');setSeg('#wallSw',LOOK.wall);
+  setSeg('#textSeg',LOOK.text);setSeg('#busySeg',LOOK.busy?'busy':'tidy');
+  document.querySelectorAll('#sits input').forEach(i=>i.checked=!!SIT[i.dataset.k]);
+  $('#vnote').innerHTML=VNOTES[IOS];$('#modelNote').innerHTML=MODELS[MODEL].note;renderCheat();
+}
+function applyModel(){H=MODEL==='home'?693:844;$('#scaler').style.height=(MODEL==='home'?877:868)+'px';}
+const segVal=(e)=>{const b=e.target.closest('button');return b&&b.dataset.v;};
+$('#modelSeg').addEventListener('click',e=>{const v=segVal(e);if(!v)return;MODEL=v;applyModel();save();syncPanel();if(SC)startLesson(SC.id);else render();});
+$('#darkSeg').addEventListener('click',e=>{const v=segVal(e);if(!v)return;LOOK.dark=v==='dark';save();syncPanel();render();});
+$('#wallSw').addEventListener('click',e=>{const v=segVal(e);if(!v)return;LOOK.wall=v;save();syncPanel();render();});
+$('#textSeg').addEventListener('click',e=>{const v=segVal(e);if(!v)return;LOOK.text=v;S.tsI=TSI[v];save();syncPanel();render();});
+$('#busySeg').addEventListener('click',e=>{const v=segVal(e);if(!v)return;LOOK.busy=v==='busy';save();syncPanel();render();});
+$('#sits').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;SIT[i.dataset.k]=i.checked;save();if(!SC){S=freshState();render();}});
 
 /* ---------- hint overlay ---------- */
 const ring=$('#hintRing'),finger=$('#hintFinger');
-const SWIPES={up:[.5,.992,.5,.7],left:[.82,.45,.18,.45],downL:[.13,.012,.13,.36],downR:[.86,.012,.86,.36],downM:[.5,.33,.5,.56]};
+const SWIPES={downT:[.5,.01,.5,.4],up:[.5,.992,.5,.7],left:[.82,.45,.18,.45],downL:[.13,.012,.13,.36],downR:[.86,.012,.86,.36],downM:[.5,.33,.5,.56]};
 function visible(el){
   const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;
   if(!screenEl.contains(el))return true;
@@ -957,7 +1215,7 @@ function visible(el){
 function hintLoop(){
   requestAnimationFrame(hintLoop);
   ring.style.display='none';finger.style.display='none';
-  const st=SC&&SC.steps[stepI];
+  const st=SC&&STEPS[stepI];
   if(!st||!$('#hintsOn').checked)return;
   const sr=stage.getBoundingClientRect();
   if(st.hint.tap){
@@ -985,7 +1243,7 @@ function drawSwipe(c,sr){
 function fit(){const s=Math.min(1,(stage.clientHeight-30)/880,(stage.clientWidth-30)/430);$('#scaler').style.transform=`scale(${s})`;}
 addEventListener('resize',fit);
 setInterval(()=>document.querySelectorAll('.tnow').forEach(n=>n.textContent=clock()),5000);
-S=freshState();$('#vnote').innerHTML=VNOTES[IOS];
+load();applyModel();syncPanel();S=freshState();
 render();renderLessons();renderGuide();fit();hintLoop();
 const KB=PhoneKeyboard.init({screen:screenEl,theme:'ios',bottom:()=>0,returnLabel:i=>i&&i.id==='pwInput'?'join':'search'});
 </script>

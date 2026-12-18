@@ -42,6 +42,20 @@ Browser-based iPhone, Samsung Galaxy and Pixel / Motorola look-alikes for hands-
 
 Every page has an on-screen keyboard (iOS, Samsung or Gboard style) that pops up when a text box is tapped, and an **iPhone | Samsung | Pixel / Moto** switcher and a "Not sure which phone they have?" helper.
 
+## Phone look options (every page)
+
+- **Appearance:** Light / Dark (phone dark mode, dark keyboard too)
+- **Wallpaper:** 4 choices · **Text size:** Default / Large / Largest
+- **Home screen:** Tidy / Busy (adds lots of everyday apps so finding Gmail is realistic)
+- **Starting situation:** Airplane mode on, Wi-Fi off, low battery, Do Not Disturb, lots of notifications (free practice and Reset only; lessons always start clean)
+- New lesson on every phone: **Turn off Airplane mode**
+- Choices are remembered in the browser
+
+Phone-specific:
+- **iPhone:** model — Face ID (notch) / Dynamic Island / **Home button (SE / 8)** with its own gestures (press Home, Control Center from the bottom)
+- **Samsung:** Easy mode, "Home screen only" layout (no Apps screen), Apps button on the Home screen
+- **Pixel / Motorola:** Themed icons (one-color icons), 4×5 / 5×5 app grid, Motorola-style lock screen clock
+
 ## Hosting
 
 Three static files (`index.html`, `samsung.html`, `android.html`) with no dependencies or internet access needed.

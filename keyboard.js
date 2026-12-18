@@ -41,6 +41,24 @@
   .kb.gboard .kk.go{background:#4f5b92;color:#fff;border-radius:23px}
   .kb.gboard .kk.down{background:#c5cbe6}
   .screen.navb .kb.gboard{padding-bottom:6px}
+  /* dark mode (phone pages put class "dark" on the screen) */
+  .screen.dark .kb .kk{color:#f2f2f2}
+  .screen.dark .kb .bar,.screen.dark .kb.ios .foot{color:#b5b8bf}
+  .screen.dark .kb.ios{background:rgba(43,43,45,.97)}
+  .screen.dark .kb.ios .kk{background:#6b6b6e;box-shadow:0 1px 0 #1c1c1e}
+  .screen.dark .kb.ios .kk.fn{background:#47474a}
+  .screen.dark .kb.ios .kk.go{background:#0a84ff}
+  .screen.dark .kb.ios .kk.down{background:#47474a}
+  .screen.dark .kb.ios .kk.fn.down{background:#6b6b6e}
+  .screen.dark .kb.samsung{background:#1d1d1f}
+  .screen.dark .kb.samsung .kk{background:#3a3a3c}
+  .screen.dark .kb.samsung .kk.fn{background:#2a2a2d}
+  .screen.dark .kb.samsung .kk.down{background:#555}
+  .screen.dark .kb.gboard{background:#1f1f25}
+  .screen.dark .kb.gboard .kk{background:#3a3b44}
+  .screen.dark .kb.gboard .kk.fn{background:#2c2d36}
+  .screen.dark .kb.gboard .kk.go{background:#b8c4ff;color:#1b2559}
+  .screen.dark .kb.gboard .kk.down{background:#555766}
   `;
   const BKSP='<svg width="26" height="20" viewBox="0 0 26 20"><path d="M8 2h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-7-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6l8 8M20 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const SHIFT=on=>`<svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 2L2 11h5v7h8v-7h5z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
@@ -112,7 +130,17 @@
     screen.addEventListener('focusin',e=>{if(isText(e.target))show(e.target);});
     // hide once nothing on the phone has text focus (also covers a text box being removed)
     // (polling also catches focus() calls that fire no focusin while the window itself isn't focused)
-    setInterval(()=>{const a=document.activeElement;if(!isText(a)){if(target)hide();}else if(a!==target)show(a);},200);
+    // A text box left focused inside a screen the phone has since hidden (lesson reset, app closed)
+    // must not keep the keyboard up: it counts only if it's really what's on screen at that spot.
+    function onScreen(el){
+      if(screen.classList.contains('off'))return false;
+      const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;
+      const hit=document.elementFromPoint(r.left+r.width/2,r.top+Math.min(r.height/2,10));
+      return !!hit&&(hit===el||el.contains(hit)||hit.contains(el)||!!hit.closest('.kb'));
+    }
+    setInterval(()=>{const a=document.activeElement;
+      if(isText(a)&&!onScreen(a)){a.blur();if(target)hide();return;}
+      if(!isText(a)){if(target)hide();}else if(a!==target)show(a);},200);
     draw0();
     return {hide,place};
   }};
