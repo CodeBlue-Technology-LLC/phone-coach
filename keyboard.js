@@ -4,9 +4,9 @@
    Themes: 'ios', 'samsung', 'gboard'. Your real keyboard keeps working too. */
 (function(){
   const CSS=`
-  .kb{position:absolute;left:0;right:0;z-index:50;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  .kb{position:absolute;left:0;right:0;bottom:0;z-index:50;transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;
       user-select:none;-webkit-user-select:none;touch-action:none;font-family:inherit}
-  .kb.show{transform:none}
+  .kb.show{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
   .screen.off .kb{display:none}
   .kb .bar{display:flex;align-items:center;justify-content:space-around;height:40px;color:#5f6368;font-size:15px}
   .kb .rows{display:flex;flex-direction:column}
@@ -55,6 +55,7 @@
     let target=null,shift=false,nums=false;
     const isText=el=>el&&el.tagName==='INPUT'&&el.type!=='range'&&el.type!=='checkbox'&&screen.contains(el);
 
+    function draw0(){draw();kb.style.bottom=(o.bottom?o.bottom():0)+'px';}
     function key(k,label,cls=''){return `<div class="kk ${cls}" data-k="${k}">${label}</div>`;}
     function draw(){
       const L=nums?NUMS:LETTERS;
@@ -112,6 +113,7 @@
     // hide once nothing on the phone has text focus (also covers a text box being removed)
     // (polling also catches focus() calls that fire no focusin while the window itself isn't focused)
     setInterval(()=>{const a=document.activeElement;if(!isText(a)){if(target)hide();}else if(a!==target)show(a);},200);
+    draw0();
     return {hide,place};
   }};
 })();
