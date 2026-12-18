@@ -1,10 +1,11 @@
 # Phone Coach
 
-Browser-based iPhone 13 and Samsung Galaxy look-alikes for hands-on training and for guiding people over the phone.
+Browser-based iPhone, Samsung Galaxy and Pixel / Motorola look-alikes for hands-on training and for guiding people over the phone.
 
 **Live:**
 - iPhone 13: https://codeblue-technology-llc.github.io/phone-coach/
 - Samsung Galaxy: https://codeblue-technology-llc.github.io/phone-coach/samsung.html
+- Pixel / Motorola (plain Android): https://codeblue-technology-llc.github.io/phone-coach/android.html
 
 ## What it does
 
@@ -30,12 +31,22 @@ Browser-based iPhone 13 and Samsung Galaxy look-alikes for hands-on training and
 - Lessons: wake & unlock · Home · Back · find Gmail · Apps screen search · open a notification ·
   Wi-Fi (via the gear in the pull-down) · bigger text · flashlight · make a call
 
+### Pixel / Motorola (`android.html`)
+
+- Stock-Android look-alike covering Google Pixel, Motorola and most other non-Samsung Androids (OnePlus, Nokia, TCL, prepaid)
+- **Brand toggle** (Pixel / Motorola: power-button position, Moto app, chop-chop flashlight tip)
+- **Gestures vs 3-button** navigation (Back is on the *left*, opposite of Samsung)
+- Alphabetical All-apps list, two-stage pull-down with the Settings gear, Google Phone keypad button
+- Same 10 lessons as Samsung, adapted to stock Android paths
+
+Every page has an **iPhone | Samsung | Pixel / Moto** switcher and a "Not sure which phone they have?" helper.
+
 ## Hosting
 
-Two static files (`index.html`, `samsung.html`) with no dependencies or internet access needed.
+Three static files (`index.html`, `samsung.html`, `android.html`) with no dependencies or internet access needed.
 Served via GitHub Pages from `main`; it can also be dropped on any IIS / web server folder.
 
 ## Disclaimer
 
-Internal training aid. A look-alike, not the real iOS or One UI — not affiliated with or endorsed by Apple, Samsung or Google.
+Internal training aid. A look-alike, not the real iOS or One UI — not affiliated with or endorsed by Apple, Samsung, Google or Motorola.
 Layouts are approximate.
