@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phone Coach — Pixel / Motorola</title>
+<title>Phone Coach</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -367,7 +367,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8
   <div class="foot">Internal training aid. A look-alike of stock Android — not affiliated with Google or Motorola. Layouts are approximate and vary by model, Android version and carrier.</div>
 </aside>
 
-<script src="keyboard.js"></script>
+<script src="keyboard.js?v=2"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const screenEl=$('#screen'),device=$('#device'),stage=$('#stage');
@@ -509,7 +509,7 @@ function renderHome(){
      <div class="hpage">${b.row.map(id=>tile(id)).join('')}</div>
      <div class="hpage">${b.home[1].map(id=>tile(id)).join('')}</div></div>
    <div id="dock" style="top:${dockTop}px">${DOCK.map(id=>tile(id,false)).join('')}</div>
-   <div class="gsearch" style="top:${dockTop+86}px"><b style="color:#4285f4;font-family:Arial;font-size:22px">G</b><span style="flex:1"></span>🎤</div>`;
+   <div class="gsearch" data-act="finder" style="cursor:pointer;top:${dockTop+86}px"><b style="color:#4285f4;font-family:Arial;font-size:22px">G</b><span style="flex:1"></span>🎤</div>`;
 }
 function renderDrawer(){
   const prev=$('#drawer .dscroll'),st=prev?prev.scrollTop:0;
